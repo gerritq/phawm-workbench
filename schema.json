@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "title": "PHAWM Community Workbench local pilot",
+  "wikibase_url": "https://phawm-sandbox.wikibase.cloud",
+  "wikibase_username": "Admin1",
+  "sources": {
+    "prove_repository": "https://github.com/King-s-Knowledge-Graph-Lab/ProVe",
+    "prove_commit": "a22ce2e382fdf9420edff5cb95696544a3075ca3",
+    "phawm_repository": "https://github.com/PHAWM/workbench-platform",
+    "phawm_commit": "f5c8c223326456c716efb797737c82e78375b9c6",
+    "checked_on": "2026-12-01"
+  },
+  "entities": {
+    "tool": {"phawm": "Application", "wikibase": "Item", "required": ["title", "description", "version"]},
+    "audit": {"phawm": "Audit", "wikibase": "Item", "required": ["title", "description", "tool_id", "status"], "statuses": ["Active", "Dormant", "Archived"]},
+    "observation": {"phawm": "Community extension", "wikibase": "Item", "required": ["title", "description"]},
+    "effect": {"phawm": "Events", "wikibase": "Item", "required": ["title", "description", "observation_id", "occurrence", "valence", "likelihood", "magnitude"]},
+    "evidence": {"phawm": "Event data (conceptual mapping)", "wikibase": "Item", "required": ["title", "observation_id", "evidence_type"]},
+    "thread": {"phawm": "Community extension", "wikibase": "Item", "required": ["title", "description", "observation_ids"]},
+    "comment": {"phawm": "Community extension", "wikibase": "Item or versioned page; unresolved", "required": ["title", "description", "thread_id"]},
+    "criterion": {"phawm": "Metrics", "wikibase": "Item", "required": ["title", "description", "metric_type", "threshold"]},
+    "evaluation": {"phawm": "Metric/Event mapping and result", "wikibase": "Item", "required": ["title", "description", "effect_id", "criterion_id", "result"]},
+    "finding": {"phawm": "Community extension", "wikibase": "Item", "required": ["title", "description", "observation_ids", "evidence_ids"]},
+    "recommendation": {"phawm": "Community action extension; not a Pass/Fail outcome", "wikibase": "Item", "required": ["title", "description", "finding_ids", "status"], "statuses": ["Proposed", "Under consideration", "Accepted", "Partially accepted", "Rejected", "In progress", "Implemented", "Superseded"]},
+    "response": {"phawm": "Community response extension; conceptual Audit outcome mapping", "wikibase": "Item", "required": ["title", "description", "recommendation_id", "resulting_status"]},
+    "flag": {"phawm": "Local moderation extension", "wikibase": "Unresolved", "required": ["title", "description", "target_id", "status"]}
+  },
+  "effect_values": {
+    "occurrence": {"values": ["Actual", "Potential"], "phawm": "Explicit extension; no separate field in inspected Events model"},
+    "valence": {"values": ["Helpful", "Harmful"], "phawm": "valence", "numeric_mapping": {"Helpful": 1, "Harmful": -1}},
+    "likelihood": {"min": 0, "max": 1, "phawm": "likelihood", "note": "Pilot scale: 0 impossible, 1 certain; never inferred automatically"},
+    "magnitude": {"min": 0, "max": 1, "phawm": "magnitude", "note": "Provisional pilot scale: 0 no impact, 1 very large impact; confirm with PHAWM before exchange"}
+  },
+  "decisions": [
+    "Observations can initially have zero effects, preserving neutral and uncertain reports.",
+    "Likelihood and magnitude are participant assessments on provisional 0–1 scales; no combined score or automated interpretation.",
+    "Recommendations are proposed actions, separate from PHAWM Pass/Fail evaluation outcomes.",
+    "SQLite is the local cache and pending-change store. Contribution Items, structured links and versioned full text/history can sync to the Wikibase sandbox after connection and publishing.",
+    "Wikibase revisions use a verified sandbox app account. Original local contributor labels remain unverified; Wikimedia single sign-on is not implemented.",
+    "PNG/JPG/PDF uploads are implemented for upload-enabled hosts. This sandbox disables uploads at site level; a separate shared file host is required. Reports and moderation flags remain local. Current TXT/CSV/JSON attachments must be pasted as text or linked through public URLs before publication.",
+    "Participant labels are unverified local names. This pilot is for trusted users on one computer.",
+    "English interface; content stores Unicode and uses automatic text direction. Translation support is a future step."
+  ]
+}
