@@ -1,11 +1,13 @@
 "use strict";
 
+const preview = Boolean(window.PHAWM_PREVIEW);
+const auditStorageKey = preview ? "phawm-demo-audit" : "phawm-audit";
 const app = document.querySelector("#app");
 const editor = document.querySelector("#editor");
 const identity = document.querySelector("#identity");
 let state = { records: [], reports: [], files: [], schema: {} };
 let participant = null;
-let auditId = localStorage.getItem("phawm-audit");
+let auditId = localStorage.getItem(auditStorageKey);
 let search = "";
 let statusFilter = "all";
 let toastTimer;
@@ -16,7 +18,7 @@ const nav = [
   ["overview", "◫", "Overview"], ["observations", "▤", "Observations"], ["evidence", "▧", "Evidence"],
   ["discussions", "◷", "Discussions"], ["effects", "◇", "Benefits & harms"], ["evaluations", "▥", "Evaluations"],
   ["findings", "▱", "Findings"], ["actions", "☑", "Recommendations"], ["reports", "▦", "Reports & export"],
-  ["history", "↺", "Activity"], ["settings", "⚙", "Pilot settings"],
+  ["history", "↺", "Activity"], ["settings", "⚙", preview ? "About the demo" : "Pilot settings"],
 ];
 const views = {
   observations: { title: "Observations", subtitle: "Record something noticed, experienced or worth investigating. Evidence and effects can be added later.", kinds: ["observation"], create: "observation" },
@@ -38,7 +40,7 @@ const route = () => location.hash.slice(1) || "overview";
 const date = value => new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const dateTime = value => new Date(value).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
 const clip = (text, length = 185) => String(text || "").length > length ? String(text).slice(0, length) + "…" : String(text || "");
-const newButton = (kind, label, defaults = {}, primary = false) => `<button class="${primary ? "primary" : ""}" data-new="${kind}" data-defaults="${esc(JSON.stringify(defaults))}">${esc(label || `Add ${names[kind].toLowerCase()}`)}</button>`;
+const newButton = (kind, label, defaults = {}, primary = false) => preview ? "" : `<button class="${primary ? "primary" : ""}" data-new="${kind}" data-defaults="${esc(JSON.stringify(defaults))}">${esc(label || `Add ${names[kind].toLowerCase()}`)}</button>`;
 const badge = (text, color = "") => `<span class="tag ${color}">${esc(text)}</span>`;
 const visibleLink = id => {
   const r = get(id);
@@ -46,6 +48,7 @@ const visibleLink = id => {
 };
 
 async function api(path, options = {}) {
+  if (preview) return window.PHAWM_PREVIEW.request(path, options);
   const response = await fetch(path, {
     ...options,
     headers: { "Content-Type": "application/json", "X-Workbench-Request": "1", ...options.headers },
@@ -68,7 +71,7 @@ async function refresh() {
   state = await api("/api/state");
   const audits = state.records.filter(r => r.kind === "audit" && !hidden(r));
   if (!audits.some(r => r.id === auditId)) auditId = audits[0]?.id || null;
-  if (auditId) localStorage.setItem("phawm-audit", auditId);
+  if (auditId) localStorage.setItem(auditStorageKey, auditId);
   render();
   watchSync();
 }
@@ -103,6 +106,7 @@ function connectionPanel() {
 }
 
 function head(title, subtitle, buttons = "") {
+  if (preview) buttons = "";
   return `<div class="page-head"><div><div class="eyebrow">${esc(currentAudit()?.data.project || "Community audit")}</div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div><div class="head-buttons">${buttons}</div></div>`;
 }
 
@@ -111,17 +115,17 @@ function render() {
   const record = page === "record" ? get(route().split("/")[1]) : null;
   if (record?.audit_id && record.audit_id !== auditId) {
     auditId = record.audit_id;
-    localStorage.setItem("phawm-audit", auditId);
+    localStorage.setItem(auditStorageKey, auditId);
   }
   const active = page === "record" ? viewFor(get(route().split("/")[1])?.kind) : page;
   const audits = state.records.filter(r => r.kind === "audit" && !hidden(r));
   app.innerHTML = `<div class="shell">
     <aside class="sidebar"><div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><strong>PHAWM</strong><small>Community Workbench</small></div></div>
     <div class="nav-caption">Your workbench</div><nav aria-label="Workbench">${nav.map(([key, icon, label]) => `<a href="#${key}" class="${active === key ? "active" : ""}" ${active === key ? 'aria-current="page"' : ""}><span class="navicon" aria-hidden="true">${icon}</span>${label}</a>`).join("")}</nav>
-    <div class="sidebar-bottom"><strong>Evidence shapes understanding.</strong>Contribute a little, or stay for the discussion. Every perspective matters.<p><a href="#settings">About this local pilot</a></p></div></aside>
-    <div class="workspace"><header class="topbar"><div class="breadcrumb">Community audits <span aria-hidden="true"> / </span><strong>${esc(currentAudit()?.data.title || "New workbench")}</strong></div><div class="top-actions"><span class="pilot-pill">Local pilot · English</span><button class="identity-button" data-identity><span class="avatar" aria-hidden="true">${esc((participant || "?").slice(0, 2).toUpperCase())}</span><span class="identity-name">${esc(participant || "Choose participant")}</span></button></div></header>
-    <div class="pilot-banner">Local participant names are unverified. ${state.wikibase?.connected ? `Wikibase writes use ${esc(state.wikibase.account)} · ${state.wikibase.pending} contributions pending.` : "Local records are saved; connect Wikibase in Pilot settings to publish."} <a href="#settings">Connection & pilot details</a></div>
-    <main class="main" id="main" tabindex="-1"><div class="kicker-line"><label class="visually-hidden" for="audit-switch">Current audit</label><select class="audit-select" id="audit-switch">${audits.map(r => `<option value="${esc(r.id)}" ${r.id === auditId ? "selected" : ""}>${esc(r.data.title)} · ${esc(r.data.status)}</option>`).join("") || '<option>No audits yet</option>'}</select><button class="small quiet" data-new="audit">New audit</button></div><div id="page-content">${content(page)}</div><footer class="footer-note">Community findings inform decisions; they do not establish community consensus. Contributions and revisions remain traceable. All times are shown in your browser’s timezone.</footer></main></div></div>`;
+    <div class="sidebar-bottom"><strong>Evidence shapes understanding.</strong>Contribute a little, or stay for the discussion. Every perspective matters.<p><a href="#settings">${preview ? "About this demo" : "About this local pilot"}</a></p></div></aside>
+    <div class="workspace"><header class="topbar"><div class="breadcrumb">Community audits <span aria-hidden="true"> / </span><strong>${esc(currentAudit()?.data.title || "New workbench")}</strong></div><div class="top-actions"><span class="pilot-pill">${preview ? "Read-only demo · English" : "Local pilot · English"}</span>${preview ? badge("Browse only") : `<button class="identity-button" data-identity><span class="avatar" aria-hidden="true">${esc((participant || "?").slice(0, 2).toUpperCase())}</span><span class="identity-name">${esc(participant || "Choose participant")}</span></button>`}</div></header>
+    <div class="pilot-banner">${preview ? 'Browse-only demonstration · All records are fictional. No changes can be saved or published. <a href="#settings">About this demo</a>' : `Local participant names are unverified. ${state.wikibase?.connected ? `Wikibase writes use ${esc(state.wikibase.account)} · ${state.wikibase.pending} contributions pending.` : "Local records are saved; connect Wikibase in Pilot settings to publish."} <a href="#settings">Connection & pilot details</a>`}</div>
+    <main class="main" id="main" tabindex="-1"><div class="kicker-line"><label class="visually-hidden" for="audit-switch">Current audit</label><select class="audit-select" id="audit-switch">${audits.map(r => `<option value="${esc(r.id)}" ${r.id === auditId ? "selected" : ""}>${esc(r.data.title)} · ${esc(r.data.status)}</option>`).join("") || '<option>No audits yet</option>'}</select>${preview ? "" : '<button class="small quiet" data-new="audit">New audit</button>'}</div><div id="page-content">${content(page)}</div><footer class="footer-note">Community findings inform decisions; they do not establish community consensus. Contributions and revisions remain traceable. All times are shown in your browser’s timezone.</footer></main></div></div>`;
   document.title = `${nav.find(([key]) => key === active)?.[2] || "Community audit"} · PHAWM`;
 }
 
@@ -142,7 +146,7 @@ function overview() {
   const tool = get(audit.data.tool_id);
   const metrics = [["Observations", observations.length, "Experiences worth exploring", "observations"], ["Evidence items", ofKind("evidence").length, "Linked to their observations", "evidence"], ["Discussions", ofKind("thread").length, "Space for different perspectives", "discussions"], ["Recommendations", recommendations.length, "Actions to consider and follow", "actions"]];
   return head("A shared view of ProVe".replace("ProVe", tool?.data.title || "the tool"), "Collect experiences. Understand the evidence. Help shape what happens next.", newButton("observation", "+ Record observation", {}, true)) +
-    `<section class="hero" aria-label="Audit scope"><div class="hero-copy"><div class="kicker-line">${badge(audit.data.status, "green")}${badge("Continuous audit")}</div><h2>${esc(audit.data.title)}</h2><p>${esc(audit.data.description)}</p><div class="metadata">${badge(audit.data.project || "Wikidata")}${badge(audit.data.language || "English")}${badge(audit.data.community || "Community contributors")}</div></div><div class="hero-meta"><div class="eyebrow">Audited tool</div><h3>${esc(tool?.data.title)}</h3><p class="subtle">${esc(clip(tool?.data.description, 130))}</p><div class="record-links"><a href="${esc(tool?.data.url || "#settings")}" target="_blank" rel="noopener noreferrer">View source repository</a><button class="small quiet" data-edit="${esc(audit.id)}">Edit scope</button></div></div></section>
+    `<section class="hero" aria-label="Audit scope"><div class="hero-copy"><div class="kicker-line">${badge(audit.data.status, "green")}${badge("Continuous audit")}</div><h2>${esc(audit.data.title)}</h2><p>${esc(audit.data.description)}</p><div class="metadata">${badge(audit.data.project || "Wikidata")}${badge(audit.data.language || "English")}${badge(audit.data.community || "Community contributors")}</div></div><div class="hero-meta"><div class="eyebrow">Audited tool</div><h3>${esc(tool?.data.title)}</h3><p class="subtle">${esc(clip(tool?.data.description, 130))}</p><div class="record-links"><a href="${esc(tool?.data.url || "#settings")}" target="_blank" rel="noopener noreferrer">View source repository</a>${preview ? "" : `<button class="small quiet" data-edit="${esc(audit.id)}">Edit scope</button>`}</div></div></section>
     <div class="metric-grid">${metrics.map(([label, total, hint, link]) => `<a href="#${link}" class="metric"><div class="metric-label">${label}</div><strong>${total}</strong><small>${hint}</small></a>`).join("")}</div>
     <div class="two-col"><div><section class="panel"><div class="panel-head"><h2 class="section-title">Recent observations <span class="count">${observations.length}</span></h2><a href="#observations" class="small">View all</a></div>${observations.slice(-3).reverse().map(card).join("") || empty("observation")}</section>
     <section class="panel"><div class="panel-head"><h2>From findings to action</h2><a href="#actions" class="small">View all</a></div>${recommendations.slice(-2).map(card).join("") || empty("recommendation")}</section></div>
@@ -157,7 +161,7 @@ function card(record) {
   const d = record.data;
   const children = currentRecords().filter(r => Object.values(r.data).some(v => v === record.id || (Array.isArray(v) && v.includes(record.id))));
   const status = d.status || d.result || d.valence || d.stance || d.metric_type || d.evidence_type;
-  return `<article class="record ${record.kind === "comment" && d.reply_to ? "comment-indent" : ""}"><div class="record-top"><div class="kicker-line">${badge(names[record.kind])}${d.synthetic ? badge("Fictional example", "amber") : ""}${status ? badge(status, d.valence === "Harmful" ? "red" : "") : ""}</div><div class="record-controls"><button data-edit="${esc(record.id)}">Edit</button><button data-history="${esc(record.id)}">History</button></div></div><a class="record-title" href="#record/${esc(record.id)}" dir="auto">${esc(d.title)}</a><p dir="auto">${esc(clip(d.description || d.content))}</p><div class="record-meta">${esc(record.created_by)} · ${date(record.created_at)} · Revision ${record.revision}${d.project ? ` · ${esc(d.project)}` : ""}</div>${children.length ? `<div class="record-links">${[...new Set(children.map(r => r.kind))].map(kind => `<span class="tag">${children.filter(r => r.kind === kind).length} ${esc(names[kind].toLowerCase())}</span>`).join("")}</div>` : ""}</article>`;
+  return `<article class="record ${record.kind === "comment" && d.reply_to ? "comment-indent" : ""}"><div class="record-top"><div class="kicker-line">${badge(names[record.kind])}${d.synthetic ? badge("Fictional example", "amber") : ""}${status ? badge(status, d.valence === "Harmful" ? "red" : "") : ""}</div><div class="record-controls">${preview ? "" : `<button data-edit="${esc(record.id)}">Edit</button>`}<button data-history="${esc(record.id)}">History</button></div></div><a class="record-title" href="#record/${esc(record.id)}" dir="auto">${esc(d.title)}</a><p dir="auto">${esc(clip(d.description || d.content))}</p><div class="record-meta">${esc(record.created_by)} · ${date(record.created_at)} · Revision ${record.revision}${d.project ? ` · ${esc(d.project)}` : ""}</div>${children.length ? `<div class="record-links">${[...new Set(children.map(r => r.kind))].map(kind => `<span class="tag">${children.filter(r => r.kind === kind).length} ${esc(names[kind].toLowerCase())}</span>`).join("")}</div>` : ""}</article>`;
 }
 
 function listPage(page) {
@@ -185,7 +189,7 @@ function detail(id) {
   if (!r || hidden(r)) return head("Content unavailable", "This record was not found or has been hidden through local moderation.") + '<a href="#overview">Return to overview</a>';
   if (r.audit_id && r.audit_id !== auditId) {
     auditId = r.audit_id;
-    localStorage.setItem("phawm-audit", auditId);
+    localStorage.setItem(auditStorageKey, auditId);
   }
   const d = r.data;
   const scalarLabels = { content: "Evidence content", status: "Current status", resulting_status: "Status recorded by this response", occurrence: "Has it happened?", valence: "Helpful or harmful", likelihood: "Likelihood (0–1)", magnitude: "Magnitude (0–1)", affected_groups: "Affected groups", project: "Wikimedia project", language: "Language", community: "Community", policies: "Policies / guidelines", workflow: "Workflow", topic: "Topic", uncertainty: "Uncertainty", dissent: "Dissenting views", target: "Addressed to", metric_type: "Criterion type", threshold: "Meaningful threshold", method: "Assessment method", result: "Assessment result", evidence_type: "Evidence type", captured_at: "Source capture date", claim_id: "Wikidata claim / revision", source_version: "Source version", version: "Tool version", maintainer: "Maintainer", stance: "Contribution", resolution: "Resolution" };
@@ -202,13 +206,14 @@ function detail(id) {
   const linked = currentRecords().filter(other => other.id !== r.id && Object.values(other.data).some(v => v === r.id || Array.isArray(v) && v.includes(r.id)));
   const buttons = r.kind === "observation" ? newButton("evidence", "Add evidence", { observation_id: r.id }) + newButton("effect", "Describe effect", { observation_id: r.id }) + newButton("thread", "Start discussion", { observation_ids: [r.id] }) : r.kind === "thread" ? newButton("comment", "Join discussion", { thread_id: r.id }, true) : r.kind === "finding" ? newButton("recommendation", "Propose action", { finding_ids: [r.id] }, true) : r.kind === "recommendation" ? newButton("response", "Record response", { recommendation_id: r.id }, true) : r.kind === "effect" ? newButton("evaluation", "Assess this effect", { effect_id: r.id }, true) : "";
   const remote = state.wikibase?.links?.[r.id];
-  return `<a href="#${viewFor(r.kind)}" class="back">Back to ${esc(nav.find(([key]) => key === viewFor(r.kind))?.[2] || "overview")}</a><div class="page-head"><div><div class="kicker-line">${badge(names[r.kind])}${d.synthetic ? badge("Fictional example", "amber") : ""}${remote ? `<a href="${esc(remote.url)}" target="_blank" rel="noopener noreferrer">Wikibase ${esc(remote.qid)}</a> ${badge(remote.local_revision === r.revision ? "Synced revision" : "Local changes pending", remote.local_revision === r.revision ? "green" : "amber")}` : ""}</div><h1 class="detail-title" dir="auto">${esc(d.title)}</h1><p>${esc(r.created_by)} · ${dateTime(r.created_at)} · Revision ${r.revision}</p></div><div class="head-buttons"><button data-edit="${esc(r.id)}">Edit</button><button data-history="${esc(r.id)}">History</button></div></div>
+  return `<a href="#${viewFor(r.kind)}" class="back">Back to ${esc(nav.find(([key]) => key === viewFor(r.kind))?.[2] || "overview")}</a><div class="page-head"><div><div class="kicker-line">${badge(names[r.kind])}${d.synthetic ? badge("Fictional example", "amber") : ""}${remote ? `<a href="${esc(remote.url)}" target="_blank" rel="noopener noreferrer">Wikibase ${esc(remote.qid)}</a> ${badge(remote.local_revision === r.revision ? "Synced revision" : "Local changes pending", remote.local_revision === r.revision ? "green" : "amber")}` : ""}</div><h1 class="detail-title" dir="auto">${esc(d.title)}</h1><p>${esc(r.created_by)} · ${dateTime(r.created_at)} · Revision ${r.revision}</p></div><div class="head-buttons">${preview ? "" : `<button data-edit="${esc(r.id)}">Edit</button>`}<button data-history="${esc(r.id)}">History</button></div></div>
     <div class="two-col"><div><section class="panel"><div class="panel-body">${d.synthetic ? '<p class="notice">This is an invented test record. It does not establish actual ProVe behaviour or represent a real participant’s statement.</p>' : ""}<p class="detail-body" dir="auto">${esc(d.description || "")}</p><div class="detail-section"><dl class="detail-fields">${fields}</dl></div><div class="record-links">${buttons}</div></div></section>
     ${r.kind === "thread" ? `<section class="panel"><div class="panel-head"><h2>Discussion</h2>${newButton("comment", "Add comment", { thread_id: r.id })}</div>${linked.filter(x => x.kind === "comment").map(card).join("") || empty("comment")}</section>` : ""}
-    ${r.kind === "recommendation" ? `<section class="panel"><div class="panel-head"><h2>Responses</h2></div>${linked.filter(x => x.kind === "response").map(card).join("") || empty("response")}</section>` : ""}</div><aside><section class="panel"><div class="panel-head"><h2>Connected contributions</h2></div><div class="panel-body linked">${linked.filter(x => !["comment", "flag"].includes(x.kind)).map(x => `<div>${badge(names[x.kind])}<br>${visibleLink(x.id)}</div>`).join("") || '<p class="subtle">Related contributions will appear here.</p>'}</div></section><section class="panel"><div class="panel-body"><h3>Keep the record useful</h3><p class="subtle">Question an interpretation in discussion, or report content that needs moderation.</p><button class="small" data-flag="${esc(r.id)}">Report content</button>${r.kind === "comment" ? newButton("comment", "Reply", { thread_id: d.thread_id, reply_to: r.id }) : ""}</div></section></aside></div>`;
+    ${r.kind === "recommendation" ? `<section class="panel"><div class="panel-head"><h2>Responses</h2></div>${linked.filter(x => x.kind === "response").map(card).join("") || empty("response")}</section>` : ""}</div><aside><section class="panel"><div class="panel-head"><h2>Connected contributions</h2></div><div class="panel-body linked">${linked.filter(x => !["comment", "flag"].includes(x.kind)).map(x => `<div>${badge(names[x.kind])}<br>${visibleLink(x.id)}</div>`).join("") || '<p class="subtle">Related contributions will appear here.</p>'}</div></section>${preview ? "" : `<section class="panel"><div class="panel-body"><h3>Keep the record useful</h3><p class="subtle">Question an interpretation in discussion, or report content that needs moderation.</p><button class="small" data-flag="${esc(r.id)}">Report content</button>${r.kind === "comment" ? newButton("comment", "Reply", { thread_id: d.thread_id, reply_to: r.id }) : ""}</div></section>`}</aside></div>`;
 }
 
 function reports() {
+  if (preview) return head("Example report", "A frozen report from the fictional case, available for browsing and printing.") + `<div class="settings-grid"><section class="setting"><h2>Fictional audit report</h2><p>Follow the evidence, interpretations, findings, recommendations and responses in one document.</p><a class="button" href="./report.html" target="_blank" rel="noopener">Open report / print PDF</a></section><section class="setting"><h2>Example data</h2><p>Download the fictional records and their history. This file contains no live audit data or login credentials.</p><a class="button" href="./preview.json" download>Download fictional example</a></section></div>`;
   const rows = state.reports.filter(r => r.audit_id === auditId);
   return head("Reports & export", "Save a dated view of the audit, or take a complete copy of the local records with you.", '<button class="primary" data-create-report>Create dated report</button>') +
     `<div class="settings-grid"><section class="setting"><h2>Full JSON backup</h2><p>Records, relationships, revision history, report snapshots and uploaded evidence. Includes hidden content and unverified participant labels.</p><a class="button" href="/api/export" download>Download JSON</a></section><section class="setting"><h2>CSV collection</h2><p>One table per record type in a ZIP, plus the full JSON backup for exact values, attachments and history. Contains all local audits.</p><a class="button" href="/api/export?format=csv" download>Download CSV ZIP</a></section></div><section class="panel moderation-list"><div class="panel-head"><h2>Dated audit snapshots</h2><span class="count">${rows.length}</span></div>${rows.map(r => `<div class="reports-row"><div><strong>${dateTime(r.created_at)}</strong><small>Generated by ${esc(r.created_by)} · Historical snapshot</small></div><a href="/reports/${esc(r.id)}" target="_blank" rel="noopener">Open report / print PDF</a></div>`).join("") || '<div class="empty">No snapshots yet. Creating one keeps the audit open.</div>'}</section><div class="notice">Reports are immutable snapshots. Later edits or moderation do not remove content from earlier reports or downloaded backups. Review reports before sharing.</div>`;
@@ -229,6 +234,7 @@ async function loadActivity() {
 
 function settings() {
   const sources = state.schema.sources || {};
+  if (preview) return head("About this demo", "Explore the community audit workflow using one fictional case.") + `<div class="settings-grid"><section class="setting"><h2>Browse only</h2><p>You can explore observations, evidence, discussions, effects, assessments, findings, recommendations and history. Editing, uploads and sign-in are disabled.</p><p>This is a static demonstration with no connection to the live audit or Wikibase account. Its contents are fictional and do not establish actual ProVe behaviour.</p></section><section class="setting"><h2>Shared files</h2><p>The local workbench accepts evidence attachments, but the current Wikibase sandbox disables file uploads at site level. Shared binary evidence awaits an approved file host or an upload-enabled deployment.</p></section><section class="setting"><h2>Source and specification</h2><p>The full application runs locally with Python. The repository documents the remaining requirements and pilot limitations.</p><a href="https://github.com/gerritq/phawm-workbench" target="_blank" rel="noopener">View the project</a><p><a href="https://github.com/gerritq/phawm-workbench/blob/main/README_CORE_GAPS.md" target="_blank" rel="noopener">Core objectives and remaining work</a></p></section><section class="setting"><h2>People interpret the evidence</h2><p>English interface for Wikidata contributors. Effects use provisional likelihood and magnitude scales. No automated assessments or community decisions are produced.</p><a href="${esc(sources.prove_repository)}/commit/${esc(sources.prove_commit)}" target="_blank" rel="noopener">Inspected ProVe source version</a></section></div>`;
   const flags = ofKind("flag");
   const hiddenRecords = state.records.filter(r => hidden(r) && (r.audit_id === auditId || r.id === auditId));
   return head("Pilot settings", "A small, local environment for trying the community audit workflow.") + connectionPanel() + `<div class="settings-grid">
@@ -292,6 +298,7 @@ function fieldMarkup(field, values, editing) {
 }
 
 async function ensureParticipant() {
+  if (preview) { toast("This demo is read-only."); return false; }
   if (participant) return true;
   openIdentity();
   toast("Choose a local participant, then try that action again.");
@@ -351,6 +358,7 @@ async function openEditor(kind, id, defaults = {}) {
 }
 
 function openIdentity() {
+  if (preview) { toast("This demo does not require sign-in."); return; }
   identity.innerHTML = `<form id="identity-form"><div class="dialog-head"><h2 id="identity-title">Choose a local participant</h2><button type="button" class="quiet" data-close aria-label="Close">✕</button></div><div class="dialog-body"><p>Use a display name to distinguish contributions during the pilot. This does not sign you in to Wikimedia or verify your identity.</p><div class="field"><label for="participant-name">Local display name</label><input id="participant-name" name="name" value="${esc(participant || "Admin1")}" maxlength="80" required autocomplete="off"></div><div id="identity-error" role="alert"></div><p class="notice">All participants on this computer can edit and moderate. Use this pilot with trusted people and non-sensitive examples.</p></div><div class="dialog-foot"><button type="button" data-close>Cancel</button><button class="primary">Use this local name</button></div></form>`;
   identity.showModal();
   document.querySelector("#identity-form").addEventListener("submit", async event => {
@@ -469,7 +477,7 @@ document.addEventListener("input", event => {
 document.addEventListener("change", event => {
   if (event.target.id === "audit-switch") {
     auditId = event.target.value;
-    localStorage.setItem("phawm-audit", auditId);
+    localStorage.setItem(auditStorageKey, auditId);
     location.hash = "overview";
     render();
   }
@@ -491,6 +499,6 @@ async function init() {
   try {
     participant = (await api("/api/session")).name;
     await refresh();
-  } catch (error) { app.innerHTML = `<main class="main"><h1>The workbench could not open</h1><p class="error">${esc(error.message)}</p><p>Check that the local server is running, then reload this page.</p></main>`; }
+  } catch (error) { app.innerHTML = `<main class="main"><h1>The workbench could not open</h1><p class="error">${esc(error.message)}</p><p>${preview ? "Reload this page to try the demo again." : "Check that the local server is running, then reload this page."}</p></main>`; }
 }
 init();

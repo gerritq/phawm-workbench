@@ -6,6 +6,8 @@ The main audit workflow is supported in the local pilot. Shared binary evidence 
 
 “Supported locally” below means there is an implementation, not that the requirement has passed a real community acceptance study. The 62 automated tests are useful checks of the application and connector; they do not establish full specification compliance, accessibility conformance, or real ProVe performance.
 
+A separate browse-only static demo was added on 3 December 2026, using a fresh fictional seed and no live API. It can be published independently of the local pilot. This provides an interface demonstration, while shared editing, verified identities, and reviewing real audit contributions remain separate work. See [the demo instructions](README.md#browse-only-colleague-demo).
+
 ## The ten core objectives
 
 These objectives come from the spec's Purpose and scope. Its separate Core/Desirable labels apply to the functional requirements listed later.

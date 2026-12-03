@@ -26,6 +26,26 @@ The server binds only to `127.0.0.1`. This pilot is for trusted participants tak
 
 Click **Choose participant**, enter `Admin1` or another local name, and select **Use this local name**. This is a display label, not Wikimedia or Wikibase authentication. Changing the name does not change earlier attribution. Anyone able to use the server can edit, moderate, read history and export the database.
 
+## Browse-only colleague demo
+
+A separate static demo can be hosted on GitHub Pages. It contains a fresh fictional case and a prebuilt report. Visitors can browse, search, follow links, and inspect history; they cannot sign in, edit, upload, moderate, connect to Wikibase, or publish. The demo has no Python API server and never reads the live `data/` directory or macOS Keychain.
+
+Build and check it locally:
+
+```sh
+python3 scripts/build_preview.py
+python3 -m http.server 8877 --bind 127.0.0.1 --directory preview
+```
+
+Open <http://127.0.0.1:8877>. The generated `preview/` folder is ignored by Git on the source branch. Publish only its contents to a `gh-pages` branch, then select that branch and `/ (root)` in the repository's **Settings → Pages**. The published demo is public and contains fictional examples only. It is separate from the local pilot and does not display later local edits automatically. Relative asset paths support the GitHub Pages project URL.
+
+Preview-specific checks:
+
+```sh
+python3 -m unittest discover -s tests -p test_preview.py
+node tests/test_preview.js
+```
+
 ## The initial example
 
 The first run adds one **fictional case** and its linked evidence, effect, discussion/comment, criterion/evaluation, finding, recommendation and response. Every seeded record is marked synthetic. Nothing in that case is an assertion about real ProVe performance or a statement by an actual developer. New contributions are real local pilot records unless you check the fictional/test checkbox.

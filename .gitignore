@@ -1,6 +1,7 @@
 data/
 work/
 archives/
+preview/
 __pycache__/
 *.pyc
 *.sqlite
