@@ -1,0 +1,2 @@
+# Optional test dependency. The workbench itself uses only Python's standard library.
+rdflib>=7.1,<8

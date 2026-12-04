@@ -41,6 +41,9 @@ class PreviewTests(unittest.TestCase):
             self.assertNotIn('src="/', index)
             self.assertLess(index.index('src="./preview.js"'), index.index('src="./app.js"'))
             self.assertIn('href="./report.css"', (output / "report.html").read_text())
+            self.assertIn("urn:phawm:record:", (output / "audit.ttl").read_text())
+            self.assertIsInstance(json.loads((output / "audit.jsonld").read_text()), list)
+            self.assertIn("Auditor", (output / "ontology.ttl").read_text())
             self.assertIn("FICTIONAL DEMO", (output / "report.html").read_text())
 
     def test_build_refuses_to_overwrite_application_or_live_data_directories(self):

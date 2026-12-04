@@ -10,6 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from server import SCHEMA, Store, report_html
+from semantic import audit_graph, jsonld, ontology_graph, turtle
 
 
 def build(output):
@@ -17,7 +18,7 @@ def build(output):
     if output.resolve() in {ROOT, ROOT / "static", ROOT / "data"}:
         raise ValueError("Choose a separate output directory for the static demo")
     expected = {"app.js", "preview.js", "styles.css", "report.css", "favicon.svg", "phawm-logo.png", "index.html",
-                "preview.json", "report.html", ".nojekyll"}
+                "preview.json", "report.html", "ontology.ttl", "audit.ttl", "audit.jsonld", ".nojekyll"}
     if output.is_symlink() or (output.exists() and any(
             p.is_symlink() or not p.is_file() or p.name not in expected for p in output.iterdir())):
         raise ValueError("The output directory contains other files; choose an empty demo directory")
@@ -52,6 +53,10 @@ def build(output):
     payload = {"state": {"records": records, "reports": [], "files": [], "schema": SCHEMA, "wikibase": None},
                "history": exported["history"]}
     (output / "preview.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2))
+    graph = audit_graph(records, audit["id"], exported["history"])
+    (output / "ontology.ttl").write_text(turtle(ontology_graph()))
+    (output / "audit.ttl").write_text(turtle(graph))
+    (output / "audit.jsonld").write_text(jsonld(graph))
     report = report_html(report).replace('href="/report.css"', 'href="./report.css"')
     report = report.replace('src="/phawm-logo.png"', 'src="./phawm-logo.png"')
     report = report.replace("PHAWM COMMUNITY WORKBENCH · LOCAL PILOT", "PHAWM COMMUNITY WORKBENCH · FICTIONAL DEMO")

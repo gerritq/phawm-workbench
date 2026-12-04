@@ -20,7 +20,8 @@ from urllib.parse import parse_qs, urlparse
 import uuid
 import zipfile
 
-from wikibase import ATTACHMENT_FIELDS, WikibaseError, WikibaseSync, validate_attachment
+from semantic import audit_graph, jsonld, ontology_graph, turtle
+from wikibase import ORIGIN, ATTACHMENT_FIELDS, WikibaseError, WikibaseSync, validate_attachment
 
 
 ROOT = Path(__file__).resolve().parent
@@ -487,6 +488,23 @@ class Handler(BaseHTTPRequestHandler):
             if not file:
                 return self.send(404, {"error": "File not found"})
             return self.send(200, file["content"], file["mime"], {"Content-Disposition": "attachment; filename=evidence" + Path(file["name"]).suffix})
+        if path == "/ontology.ttl" and not write:
+            return self.send(200, turtle(ontology_graph()), "text/turtle; charset=utf-8")
+        if path == "/api/export" and not write and parse_qs(parsed.query).get("format", [""])[0] in {"ttl", "jsonld"}:
+            query = parse_qs(parsed.query)
+            audit_id = query.get("audit", [""])[0]
+            with self.store.lock:
+                records = self.store.snapshot(audit_id)
+                history = [entry for record in records for entry in self.store.history(record["id"])]
+                files = [dict(row) for row in self.store.db.execute("SELECT id, name, mime, sha256, length(content) AS size FROM files")]
+                sync = getattr(self.server, "wikibase", None)
+                graph = audit_graph(records, audit_id, history, files, sync.links() if sync else {}, ORIGIN)
+            fmt = query["format"][0]
+            content = turtle(graph) if fmt == "ttl" else jsonld(graph)
+            mime = "text/turtle" if fmt == "ttl" else "application/ld+json"
+            extension = "ttl" if fmt == "ttl" else "jsonld"
+            return self.send(200, content.encode(), mime + "; charset=utf-8",
+                             {"Content-Disposition": f'attachment; filename="community-audit.{extension}"'})
         if path == "/api/export" and not write:
             export = self.store.export()
             if parse_qs(parsed.query).get("format") == ["csv"]:

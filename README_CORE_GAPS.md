@@ -80,3 +80,7 @@ These include non-functional requirements and deployment expectations, rather th
 5. Complete the PHAWM exchange agreement and wider language/operational requirements as that scope is adopted.
 
 This review does not require notifications, automatic ProVe ingestion, automated scoring, or automated community decisions as missing Core features. The spec expressly leaves interpretation and decisions with participants.
+
+## Semantic web feedback (4 December 2026)
+
+Implemented: a pilot RDFS/OWL audit vocabulary and per-audit Turtle/JSON-LD export of visible current records, linked evidence, metadata and audit-scoped unverified auditor nodes. Available locally and for the fictional static demo; see [model and export scope](docs/SEMANTIC_EXPORT.md). Remaining: agreement with PHAWM maintainers on the vocabulary, verified contributor identity, full revision-provenance RDF, and any SHACL/inference or RDF import requirements. Auditor nodes are derived exports; separate auditor Items have not been created in the sandbox. Shared file hosting remains blocked by the sandbox upload configuration described above.

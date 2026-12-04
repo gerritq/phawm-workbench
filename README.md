@@ -148,7 +148,7 @@ Known schema differences are documented in `schema.json`:
 - Observations may initially have zero effects, allowing neutral or uncertain accounts.
 - Observations, findings, discussions, comment messages and contextual metadata are community extensions.
 
-Exports use the documented local format `phawm-community-local`, schema version 1. The connector uses `phawm-wikibase-schema-v1` and `phawm-wikibase-record-v1` documents. These are explicit community extensions, not claimed to be directly importable by the upstream PostgreSQL platform. Confirm the final exchange format with PHAWM maintainers.
+JSON/CSV backups use the documented local format `phawm-community-local`, schema version 1. The connector uses `phawm-wikibase-schema-v1` and `phawm-wikibase-record-v1` documents. These are explicit community extensions, not claimed to be directly importable by the upstream PostgreSQL platform. Confirm the final exchange format with PHAWM maintainers.
 
 ## Current limits
 
@@ -166,3 +166,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 Tests exercise linked-record validation, cross-audit isolation, concurrent updates, atomic response/status history, archived audits, frozen reports, evidence files, full backup restoration, loopback request checks and CSV exports. Connector tests use a revisioned API fixture to check graph mapping, reconnect/retry idempotency, partial-write recovery, remote conflicts, atomic pull validation, long-text preservation, binary multipart uploads, attachment provenance and portability, historical replacements, upload failure/retry recovery, checksum conflicts and unsupported-type preflight. Tests never write to live Wikimedia, Wikibase or ProVe. Live public API checks are separate from credentialed write verification.
+
+## Semantic web exports
+
+Reports & export now offers per-audit Turtle and JSON-LD downloads, plus a versioned audit ontology. These contain current visible records, their relationships, attachment metadata and explicitly unverified auditor labels. Stable record URNs survive a Wikibase hostname change; mapped Items are optional references. See [semantic export documentation](docs/SEMANTIC_EXPORT.md) and [ontology](docs/ontology.ttl) for the model, scope and validation. This pilot vocabulary does not claim approved upstream PHAWM interoperability or verified participant identity.
