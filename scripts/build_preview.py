@@ -16,7 +16,7 @@ def build(output):
     output = Path(output)
     if output.resolve() in {ROOT, ROOT / "static", ROOT / "data"}:
         raise ValueError("Choose a separate output directory for the static demo")
-    expected = {"app.js", "preview.js", "styles.css", "report.css", "favicon.svg", "index.html",
+    expected = {"app.js", "preview.js", "styles.css", "report.css", "favicon.svg", "phawm-logo.png", "index.html",
                 "preview.json", "report.html", ".nojekyll"}
     if output.is_symlink() or (output.exists() and any(
             p.is_symlink() or not p.is_file() or p.name not in expected for p in output.iterdir())):
@@ -37,7 +37,7 @@ def build(output):
             store.db.close()
 
     output.mkdir(parents=True, exist_ok=True)
-    for name in ("app.js", "preview.js", "styles.css", "report.css", "favicon.svg"):
+    for name in ("app.js", "preview.js", "styles.css", "report.css", "favicon.svg", "phawm-logo.png"):
         shutil.copy2(ROOT / "static" / name, output / name)
     index = (ROOT / "static/index.html").read_text()
     index = index.replace('href="/', 'href="./').replace('src="/', 'src="./')
@@ -53,6 +53,7 @@ def build(output):
                "history": exported["history"]}
     (output / "preview.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2))
     report = report_html(report).replace('href="/report.css"', 'href="./report.css"')
+    report = report.replace('src="/phawm-logo.png"', 'src="./phawm-logo.png"')
     report = report.replace("PHAWM COMMUNITY WORKBENCH · LOCAL PILOT", "PHAWM COMMUNITY WORKBENCH · FICTIONAL DEMO")
     (output / "report.html").write_text(report)
     (output / ".nojekyll").write_text("")

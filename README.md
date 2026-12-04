@@ -4,6 +4,8 @@ A runnable English-language pilot for Wikidata contributors auditing ProVe. Pyth
 
 See [Core objectives and remaining work](README_CORE_GAPS.md) for the specification review, requirement coverage, pilot scope, and the shared-file upload blocker.
 
+The interface and reports use PHAWM's official logo and violet, lilac, and cyan palette. See [Branding](docs/BRANDING.md) for the source assets and colour references.
+
 ## Repository contents
 
 The repository contains the application, tests, specification, and preview images. Local databases and their attachments, session state, generated working files, and archived ZIP copies are excluded by `.gitignore`. Saved bot credentials remain in the local macOS Keychain. A fresh checkout starts with the fictional example and requires its own Wikibase connection.

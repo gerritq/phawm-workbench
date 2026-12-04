@@ -1,14 +1,17 @@
 :root {
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:#202b35;
-  background:#f5f7fa;
+  color:#2f2c4f;
+  background:#f8f6fc;
   font-size:16px;
   line-height:1.55;
-  --nav:#142c39;
-  --green:#166b57;
-  --border:#dce3e9;
-  --muted:#586976;
-  --shadow:0 12px 40px #142c3912}
+  --primary:#2f2c4f;
+  --secondary:#6d6c8f;
+  --brand-lilac:#d293f9;
+  --brand-cyan:#7cd8f5;
+  --nav:#fff;
+  --border:#e2dded;
+  --muted:#656477;
+  --shadow:0 12px 40px #2f2c4f12}
 * {
   box-sizing:border-box}
 body {
@@ -20,13 +23,13 @@ button,a,input,select,textarea {
 button {
   cursor:pointer}
 a {
-  color:#17634f;
+  color:var(--primary);
   text-underline-offset:3px}
 button:disabled {
   opacity:.6;
   cursor:wait}
 :focus-visible {
-  outline:3px solid #268cdb;
+  outline:3px solid var(--primary);
   outline-offset:3px}
 button,.button {
   border:1px solid var(--border);
@@ -34,7 +37,7 @@ button,.button {
   border-radius:7px;
   padding:9px 15px;
   font-weight:600;
-  color:#253846;
+  color:var(--primary);
   display:inline-flex;
   gap:8px;
   align-items:center;
@@ -42,14 +45,14 @@ button,.button {
   text-decoration:none;
   line-height:1.4}
 button:hover,.button:hover {
-  background:#f0f5f4;
-  border-color:#91aca4}
+  background:#f5effb;
+  border-color:#b7a5ce}
 .primary {
-  background:var(--green);
+  background:var(--primary);
   color:#fff;
-  border-color:var(--green)}
+  border-color:var(--primary)}
 .primary:hover {
-  background:#115542;
+  background:#454168;
   color:#fff}
 .quiet {
   background:transparent;
@@ -74,7 +77,8 @@ button:hover,.button:hover {
   min-height:100vh}
 .sidebar {
   background:var(--nav);
-  color:#e3eef1;
+  color:var(--primary);
+  border-right:1px solid var(--border);
   position:sticky;
   top:0;
   height:100vh;
@@ -82,34 +86,21 @@ button:hover,.button:hover {
   flex-direction:column;
   padding:28px 17px}
 .brand {
-  display:flex;
-  gap:12px;
-  align-items:center;
-  padding:0 12px 25px;
-  border-bottom:1px solid #ffffff21}
-.brandmark {
-  width:38px;
-  height:38px;
-  background:#eef8f1;
-  display:grid;
-  grid-template-columns:repeat(2,7px);
-  grid-template-rows:repeat(2,7px);
-  gap:4px;
-  padding:10px;
-  border-radius:8px}
-.brandmark i {
-  background:#24866a;
-  border-radius:1px}
-.brand strong {
-  font-size:1.1rem;
-  letter-spacing:.1em}
+  padding:0 6px 25px;
+  border-bottom:1px solid var(--border)}
+.brand-logo {
+  display:block;
+  width:180px;
+  max-width:100%;
+  height:auto}
 .brand small {
   display:block;
-  color:#b1c3cc;
+  color:var(--secondary);
   font-size:.8rem;
+  margin-top:8px;
   letter-spacing:0}
 .nav-caption {
-  color:#a9bec8;
+  color:var(--secondary);
   font-size:.75rem;
   letter-spacing:.12em;
   text-transform:uppercase;
@@ -118,7 +109,7 @@ button:hover,.button:hover {
   display:grid;
   gap:4px}
 .sidebar nav a {
-  color:#c8d7df;
+  color:var(--primary);
   text-decoration:none;
   padding:11px 13px;
   border-radius:6px;
@@ -127,11 +118,11 @@ button:hover,.button:hover {
   gap:12px;
   align-items:center}
 .sidebar nav a:hover {
-  background:#ffffff0d}
+  background:#f7f3fc}
 .sidebar nav a.active {
-  background:#ffffff14;
-  color:#fff;
-  box-shadow:inset 3px 0 #8ed0b4}
+  background:#f1e7fb;
+  color:var(--primary);
+  box-shadow:inset 3px 0 var(--brand-lilac)}
 .navicon {
   width:20px;
   text-align:center;
@@ -140,18 +131,19 @@ button:hover,.button:hover {
   margin-top:auto;
   padding:24px 12px 4px;
   font-size:.8rem;
-  color:#b9cbd3}
+  color:var(--secondary)}
 .sidebar-bottom strong {
-  color:#e6f0ed;
+  color:var(--primary);
   display:block;
   margin-bottom:7px}
 .sidebar-bottom a {
-  color:#c5e2d6}
+  color:var(--primary)}
 .workspace {
   min-width:0}
 .topbar {
   min-height:82px;
   background:#fff;
+  border-top:3px solid var(--brand-cyan);
   border-bottom:1px solid var(--border);
   display:flex;
   align-items:center;
@@ -162,7 +154,7 @@ button:hover,.button:hover {
   font-size:.9rem;
   color:var(--muted)}
 .breadcrumb strong {
-  color:#263c49;
+  color:var(--primary);
   font-weight:600}
 .top-actions {
   display:flex;
@@ -170,15 +162,15 @@ button:hover,.button:hover {
   align-items:center}
 .pilot-pill {
   font-size:.8rem;
-  border:1px solid #d3e4db;
-  background:#f1f8f4;
-  color:#3c6454;
+  border:1px solid #e0d3ef;
+  background:#f5eefc;
+  color:var(--primary);
   border-radius:5px;
   padding:3px 8px;
   white-space:nowrap}
 .avatar {
-  background:#e4eee9;
-  color:#23664f;
+  background:#ede3f7;
+  color:var(--primary);
   border-radius:50%;
   width:29px;
   height:29px;
@@ -206,7 +198,7 @@ button:hover,.button:hover {
   font-size:.76rem;
   letter-spacing:.11em;
   font-weight:700;
-  color:#4f6b61;
+  color:var(--primary);
   text-transform:uppercase}
 .page-head {
   display:flex;
@@ -247,13 +239,14 @@ p {
   max-width:100%;
   border:0;
   background:transparent;
-  color:#324c5c;
+  color:var(--primary);
   font-weight:600;
   font-size:.875rem;
   padding:4px 25px 4px 0}
 .hero {
   background:#fff;
   border:1px solid var(--border);
+  border-top:3px solid var(--brand-lilac);
   border-radius:10px;
   display:grid;
   grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);
@@ -272,7 +265,7 @@ p {
   color:var(--muted)}
 .hero-meta {
   border-left:1px solid var(--border);
-  background:#f8fbfa;
+  background:#f0faff;
   padding:29px 28px}
 .metadata {
   display:flex;
@@ -315,7 +308,7 @@ p {
   transition:transform .15s}
 .metric:hover {
   transform:translateY(-2px);
-  border-color:#8cae9f}
+  border-color:var(--brand-lilac)}
 .metric-label {
   font-size:.83rem;
   color:var(--muted);
@@ -366,7 +359,7 @@ p {
   justify-content:space-between;
   gap:12px}
 .record-title {
-  color:#243d4a;
+  color:var(--primary);
   text-decoration:none;
   font-weight:650;
   font-size:1rem;
@@ -423,8 +416,8 @@ p {
 .route:last-child {
   border-bottom:0}
 .route-symbol {
-  background:#eef5f2;
-  color:#38735f;
+  background:#f2e9fb;
+  color:var(--primary);
   width:28px;
   height:28px;
   border-radius:5px;
@@ -445,9 +438,9 @@ p {
   font-size:.86rem;
   border-radius:0 4px 4px 0}
 .notice.info {
-  border-color:#458575;
-  background:#f0f7f4;
-  color:#355e50}
+  border-color:var(--brand-cyan);
+  background:#effaff;
+  color:var(--primary)}
 .toolbar {
   display:flex;
   gap:12px;
@@ -474,7 +467,7 @@ p {
   text-align:center;
   color:var(--muted)}
 .empty h3 {
-  color:#2a424e}
+  color:var(--primary)}
 .detail-title {
   font-size:1.75rem;
   overflow-wrap:anywhere}
@@ -523,7 +516,7 @@ p {
 .activity-mark {
   height:7px;
   width:7px;
-  background:#7a9e90;
+  background:var(--brand-cyan);
   border-radius:50%;
   margin-top:8px}
 .activity p {
@@ -599,14 +592,14 @@ dialog::backdrop {
 .field label {
   font-size:.88rem;
   font-weight:600;
-  color:#324c5b}
+  color:var(--primary)}
 .field input,.field textarea,.field select {
   border:1px solid #bfccd5;
   border-radius:6px;
   padding:10px 12px;
   width:100%;
   background:#fff;
-  color:#253b49;
+  color:var(--primary);
   font-weight:400}
 .field textarea {
   resize:vertical;
@@ -633,12 +626,12 @@ dialog::backdrop {
 .checkbox input {
   width:17px;
   height:17px;
-  accent-color:var(--green)}
+  accent-color:var(--primary)}
 details summary {
   cursor:pointer;
   font-weight:600;
   font-size:.9rem;
-  color:#36594c;
+  color:var(--primary);
   margin:8px 0 16px}
 details pre {
   font-size:.75rem;
@@ -650,7 +643,7 @@ details pre {
   bottom:24px;
   left:50%;
   transform:translateX(-50%);
-  background:#173b2e;
+  background:var(--primary);
   color:#fff;
   padding:12px 20px;
   border-radius:7px;
@@ -682,7 +675,7 @@ details pre {
   gap:8px;
   margin:8px 0}
 .comment-indent {
-  border-left:3px solid #c8ded3;
+  border-left:3px solid #e4d0f5;
   margin-left:18px}
 .mobile-brand {
   display:none}
@@ -739,14 +732,14 @@ details pre {
 .sidebar {
   position:static;
   height:auto;
-  padding:17px 15px}
+  padding:17px 15px;
+  border-right:0;
+  border-bottom:1px solid var(--border)}
 .brand {
   border:0;
   padding:0 6px 15px}
-.brandmark {
-  width:32px;
-  height:32px;
-  padding:7px}
+.brand-logo {
+  width:174px}
 .sidebar nav {
   display:flex;
   overflow-x:auto;

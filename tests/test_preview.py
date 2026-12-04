@@ -32,8 +32,8 @@ class PreviewTests(unittest.TestCase):
             self.assertIsNone(data["state"]["wikibase"])
             self.assertEqual(hashlib.sha256(database.read_bytes()).hexdigest(), before)
             for file in output.iterdir():
-                self.assertNotIn("PRIVATE-CANARY", file.read_text())
-                self.assertNotIn("Private user", file.read_text())
+                self.assertNotIn(b"PRIVATE-CANARY", file.read_bytes())
+                self.assertNotIn(b"Private user", file.read_bytes())
             self.assertEqual(json.loads((output / "preview.json").read_text()), data)
             self.assertFalse(any(p.suffix in {".py", ".sqlite3", ".db"} for p in output.iterdir()))
             index = (output / "index.html").read_text()
