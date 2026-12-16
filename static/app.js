@@ -171,7 +171,7 @@ function overview() {
         <div class="record-links"><a class="button" href="#evaluations">Browse requests</a>${newButton("request", "Request evaluation", { status: "Open" }, true)}</div>
       </section>
     </div>
-    <section class="hero"><div><div class="eyebrow">Selected tool</div><h2>${esc(tool?.data.title)}</h2>
+    <section class="hero"><div class="hero-copy"><div class="eyebrow">Selected tool</div><h2>${esc(tool?.data.title)}</h2>
     <p>${esc(tool?.data.description)}</p>${tool?.data.url ? `<a href="${esc(tool.data.url)}" target="_blank" rel="noopener">Tool website</a>` : ""}</div>
     <div class="hero-meta"><h3>${esc(workspace.data.title)}</h3><p>${esc(workspace.data.description)}</p>
     ${preview ? "" : `<button data-edit="${esc(workspace.id)}">Edit scope</button>`}</div></section>
