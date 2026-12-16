@@ -1,0 +1,596 @@
+[
+  {
+    "@id": "urn:phawm:auditing:audit-50a1fb7db667",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Auditing"
+    ],
+    "http://www.w3.org/ns/prov#generated": [
+      {
+        "@id": "urn:phawm:record:audit-50a1fb7db667"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAssociatedWith": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:audit-50a1fb7db667",
+    "http://purl.org/dc/terms/conformsTo": [
+      {
+        "@id": "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl"
+      }
+    ],
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Audit"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "audit-50a1fb7db667",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Label suggestions",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Explore how suggestions handle ambiguous names.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.179757+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.179757+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#auditsTool": [
+      {
+        "@id": "urn:phawm:record:tool-dde525bc8e44"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#status": [
+      {
+        "@value": "Active",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#project": [
+      {
+        "@value": "Wikidata",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#language": [
+      {
+        "@value": "English",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord": [
+      {
+        "@id": "urn:phawm:record:observation-c4bea20796bf"
+      },
+      {
+        "@id": "urn:phawm:record:evidence-2d04cc4ad7bb"
+      },
+      {
+        "@id": "urn:phawm:record:request-4e3283081617"
+      },
+      {
+        "@id": "urn:phawm:record:criterion-3ada4253653d"
+      },
+      {
+        "@id": "urn:phawm:record:evaluation-e5d9e0682702"
+      }
+    ],
+    "http://www.w3.org/ns/prov#hadMember": [
+      {
+        "@id": "urn:phawm:record:observation-c4bea20796bf"
+      },
+      {
+        "@id": "urn:phawm:record:evidence-2d04cc4ad7bb"
+      },
+      {
+        "@id": "urn:phawm:record:request-4e3283081617"
+      },
+      {
+        "@id": "urn:phawm:record:criterion-3ada4253653d"
+      },
+      {
+        "@id": "urn:phawm:record:evaluation-e5d9e0682702"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:tool-dde525bc8e44",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Tool"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "tool-dde525bc8e44",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Label Lens",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "A fictional AI assistant suggesting labels for Wikidata items.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.179581+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.179581+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#version": [
+      {
+        "@value": "Demo 1",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Auditor"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Fictional example",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#identityStatus": [
+      {
+        "@value": "Unverified local label",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#participatedIn": [
+      {
+        "@id": "urn:phawm:auditing:audit-50a1fb7db667"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:observation-c4bea20796bf",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Observation"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "observation-c4bea20796bf",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "A name could refer to two places",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "The suggested label lacks geographic context.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.179864+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.179864+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit": [
+      {
+        "@id": "urn:phawm:record:audit-50a1fb7db667"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:evidence-2d04cc4ad7bb",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Evidence"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "evidence-2d04cc4ad7bb",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Example label",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Invented suggestion",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.179991+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.179991+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit": [
+      {
+        "@id": "urn:phawm:record:audit-50a1fb7db667"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasObservation": [
+      {
+        "@id": "urn:phawm:record:observation-c4bea20796bf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#evidence_type": [
+      {
+        "@value": "Note",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#content": [
+      {
+        "@value": "Springfield",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:request-4e3283081617",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#EvaluationRequest"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "request-4e3283081617",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Do suggestions distinguish similar names?",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Review how the tool handles ambiguity.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.180121+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.180121+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit": [
+      {
+        "@id": "urn:phawm:record:audit-50a1fb7db667"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#status": [
+      {
+        "@value": "Open",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:criterion-3ada4253653d",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Criterion"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "criterion-3ada4253653d",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Distinguishable labels",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "Check the geographic context.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.180242+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.180242+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit": [
+      {
+        "@id": "urn:phawm:record:audit-50a1fb7db667"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#forRequest": [
+      {
+        "@id": "urn:phawm:record:request-4e3283081617"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#metric_type": [
+      {
+        "@value": "Qualitative",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#threshold": [
+      {
+        "@value": "A reviewer can distinguish both places.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  },
+  {
+    "@id": "urn:phawm:record:evaluation-e5d9e0682702",
+    "@type": [
+      "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Evaluation"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "evaluation-e5d9e0682702",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@value": "Location context missing",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@value": "The example supplies no distinguishing detail.",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "http://purl.org/dc/terms/creator": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "http://purl.org/dc/terms/created": [
+      {
+        "@value": "2026-12-16T11:49:46.180393+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "http://purl.org/dc/terms/modified": [
+      {
+        "@value": "2026-12-16T11:49:46.180393+00:00",
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision": [
+      {
+        "@value": 1,
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://purl.org/dc/terms/contributor": [
+      {
+        "@id": "urn:phawm:auditor:67a01878-3adc-5205-a439-714e7d6f8faf"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit": [
+      {
+        "@id": "urn:phawm:record:audit-50a1fb7db667"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#forRequest": [
+      {
+        "@id": "urn:phawm:record:request-4e3283081617"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasCriterion": [
+      {
+        "@id": "urn:phawm:record:criterion-3ada4253653d"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#result": [
+      {
+        "@value": "Does not meet",
+        "@type": "http://www.w3.org/2001/XMLSchema#string"
+      }
+    ],
+    "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic": [
+      {
+        "@value": true,
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  }
+]

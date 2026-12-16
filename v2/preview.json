@@ -2,12 +2,12 @@
   "state": {
     "records": [
       {
-        "id": "tool-fe37db225a2a",
+        "id": "tool-ca89aff012ab",
         "kind": "tool",
         "audit_id": null,
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.472961+00:00",
-        "updated_at": "2026-12-03T13:57:16.472961+00:00",
+        "created_at": "2026-12-16T11:49:46.176679+00:00",
+        "updated_at": "2026-12-16T11:49:46.176679+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "ProVe",
@@ -18,17 +18,17 @@
         }
       },
       {
-        "id": "audit-2d4af449349d",
+        "id": "audit-58d6f6f74eb5",
         "kind": "audit",
         "audit_id": null,
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473487+00:00",
-        "updated_at": "2026-12-03T13:57:16.473487+00:00",
+        "created_at": "2026-12-16T11:49:46.176923+00:00",
+        "updated_at": "2026-12-16T11:49:46.176923+00:00",
         "created_by": "Fictional example",
         "data": {
-          "title": "ProVe community audit",
+          "title": "ProVe evaluation",
           "description": "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing.",
-          "tool_id": "tool-fe37db225a2a",
+          "tool_id": "tool-ca89aff012ab",
           "status": "Active",
           "project": "Wikidata",
           "language": "English",
@@ -39,12 +39,12 @@
         }
       },
       {
-        "id": "observation-0fe194e90f8b",
+        "id": "observation-b4cf9d9f6515",
         "kind": "observation",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473645+00:00",
-        "updated_at": "2026-12-03T13:57:16.473645+00:00",
+        "created_at": "2026-12-16T11:49:46.177048+00:00",
+        "updated_at": "2026-12-16T11:49:46.177048+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "A result needs more context before a reviewer can act",
@@ -59,34 +59,34 @@
         }
       },
       {
-        "id": "evidence-b07da3793083",
+        "id": "evidence-278619f7200a",
         "kind": "evidence",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473822+00:00",
-        "updated_at": "2026-12-03T13:57:16.473822+00:00",
+        "created_at": "2026-12-16T11:49:46.177176+00:00",
+        "updated_at": "2026-12-16T11:49:46.177176+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Invented output for the local pilot",
-          "observation_id": "observation-0fe194e90f8b",
+          "observation_id": "observation-b4cf9d9f6515",
           "evidence_type": "Tool output",
           "content": "{\"synthetic\": true, \"result\": \"NOT ENOUGH INFO\", \"note\": \"Invented for interface testing; never returned by a running ProVe instance.\"}",
-          "source_version": "Fictional output; audit links to inspected source commit",
+          "source_version": "Fictional output; evaluation links to inspected source commit",
           "synthetic": true
         }
       },
       {
-        "id": "effect-d7d7f5c0a1d1",
+        "id": "effect-ed65d7e61f12",
         "kind": "effect",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473970+00:00",
-        "updated_at": "2026-12-03T13:57:16.473970+00:00",
+        "created_at": "2026-12-16T11:49:46.177314+00:00",
+        "updated_at": "2026-12-16T11:49:46.177314+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Additional reference checking",
           "description": "In this hypothetical situation, unclear result context could add checking work.",
-          "observation_id": "observation-0fe194e90f8b",
+          "observation_id": "observation-b4cf9d9f6515",
           "occurrence": "Potential",
           "valence": "Harmful",
           "likelihood": 0.5,
@@ -96,45 +96,45 @@
         }
       },
       {
-        "id": "thread-bf2b0b3523f6",
+        "id": "thread-ad0db745b613",
         "kind": "thread",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474191+00:00",
-        "updated_at": "2026-12-03T13:57:16.474191+00:00",
+        "created_at": "2026-12-16T11:49:46.177447+00:00",
+        "updated_at": "2026-12-16T11:49:46.177447+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "What would a reviewer need to know?",
           "description": "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case.",
           "observation_ids": [
-            "observation-0fe194e90f8b"
+            "observation-b4cf9d9f6515"
           ],
           "synthetic": true
         }
       },
       {
-        "id": "comment-215abed8586c",
+        "id": "comment-5daf169e135c",
         "kind": "comment",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474327+00:00",
-        "updated_at": "2026-12-03T13:57:16.474327+00:00",
+        "created_at": "2026-12-16T11:49:46.177588+00:00",
+        "updated_at": "2026-12-16T11:49:46.177588+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "An alternative interpretation",
           "description": "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this.",
-          "thread_id": "thread-bf2b0b3523f6",
+          "thread_id": "thread-ad0db745b613",
           "stance": "Alternative interpretation",
           "synthetic": true
         }
       },
       {
-        "id": "criterion-3bc42fd7ce9f",
+        "id": "criterion-248ecc4df3f6",
         "kind": "criterion",
-        "audit_id": "audit-2d4af449349d",
-        "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474450+00:00",
-        "updated_at": "2026-12-03T13:57:16.474450+00:00",
+        "audit_id": "audit-58d6f6f74eb5",
+        "revision": 2,
+        "created_at": "2026-12-16T11:49:46.177751+00:00",
+        "updated_at": "2026-12-16T11:49:46.178824+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Reviewers can explain an inconclusive result",
@@ -142,86 +142,240 @@
           "metric_type": "Qualitative",
           "threshold": "Reviewer can distinguish missing evidence from a contradicted claim.",
           "method": "Human review of a result with its source context",
-          "synthetic": true
+          "synthetic": true,
+          "request_id": "request-bc8461435ad9"
         }
       },
       {
-        "id": "evaluation-5fee96974648",
+        "id": "evaluation-4b0053f9986e",
         "kind": "evaluation",
-        "audit_id": "audit-2d4af449349d",
-        "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474599+00:00",
-        "updated_at": "2026-12-03T13:57:16.474599+00:00",
+        "audit_id": "audit-58d6f6f74eb5",
+        "revision": 2,
+        "created_at": "2026-12-16T11:49:46.177934+00:00",
+        "updated_at": "2026-12-16T11:49:46.179025+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Needs a real example",
           "description": "A fictional output cannot establish whether this criterion is met in ProVe.",
-          "effect_id": "effect-d7d7f5c0a1d1",
-          "criterion_id": "criterion-3bc42fd7ce9f",
+          "effect_id": "effect-ed65d7e61f12",
+          "criterion_id": "criterion-248ecc4df3f6",
           "result": "Uncertain",
           "evidence_ids": [
-            "evidence-b07da3793083"
+            "evidence-278619f7200a"
           ],
-          "synthetic": true
+          "synthetic": true,
+          "request_id": "request-bc8461435ad9"
         }
       },
       {
-        "id": "finding-97f2ee6bdfa0",
+        "id": "finding-9c2c2b57fa96",
         "kind": "finding",
-        "audit_id": "audit-2d4af449349d",
-        "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474833+00:00",
-        "updated_at": "2026-12-03T13:57:16.474833+00:00",
+        "audit_id": "audit-58d6f6f74eb5",
+        "revision": 2,
+        "created_at": "2026-12-16T11:49:46.178163+00:00",
+        "updated_at": "2026-12-16T11:49:46.179200+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Context is a question to investigate",
           "description": "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance.",
           "observation_ids": [
-            "observation-0fe194e90f8b"
+            "observation-b4cf9d9f6515"
           ],
           "evidence_ids": [
-            "evidence-b07da3793083"
+            "evidence-278619f7200a"
           ],
           "thread_ids": [
-            "thread-bf2b0b3523f6"
+            "thread-ad0db745b613"
           ],
           "uncertainty": "Entirely synthetic; requires real participant evidence.",
           "dissent": "NOT ENOUGH INFO may already communicate the appropriate limitation.",
-          "synthetic": true
+          "synthetic": true,
+          "evaluation_ids": [
+            "evaluation-4b0053f9986e"
+          ]
         }
       },
       {
-        "id": "recommendation-2a53e28f92c4",
+        "id": "recommendation-acf419d46834",
         "kind": "recommendation",
-        "audit_id": "audit-2d4af449349d",
-        "revision": 2,
-        "created_at": "2026-12-03T13:57:16.474962+00:00",
-        "updated_at": "2026-12-03T13:57:16.475186+00:00",
+        "audit_id": "audit-58d6f6f74eb5",
+        "revision": 3,
+        "created_at": "2026-12-16T11:49:46.178317+00:00",
+        "updated_at": "2026-12-16T11:49:46.179329+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Review one real result with contributors",
           "description": "Use a real reference and output to investigate this question before proposing a product change.",
           "finding_ids": [
-            "finding-97f2ee6bdfa0"
+            "finding-9c2c2b57fa96"
           ],
           "status": "Under consideration",
           "target": "Pilot facilitators",
-          "synthetic": true
+          "synthetic": true,
+          "evaluation_ids": [
+            "evaluation-4b0053f9986e"
+          ]
         }
       },
       {
-        "id": "response-9ff134ddafc6",
+        "id": "response-4f1831c25748",
         "kind": "response",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.475124+00:00",
-        "updated_at": "2026-12-03T13:57:16.475124+00:00",
+        "created_at": "2026-12-16T11:49:46.178443+00:00",
+        "updated_at": "2026-12-16T11:49:46.178443+00:00",
         "created_by": "Fictional example",
         "data": {
           "title": "Example facilitator response",
           "description": "FICTIONAL: We will collect a real example during the pilot. This is not a statement from a developer or project team.",
-          "recommendation_id": "recommendation-2a53e28f92c4",
+          "recommendation_id": "recommendation-acf419d46834",
           "resulting_status": "Under consideration",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "request-bc8461435ad9",
+        "kind": "request",
+        "audit_id": "audit-58d6f6f74eb5",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.178661+00:00",
+        "updated_at": "2026-12-16T11:49:46.178661+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "status": "Open",
+          "title": "Can reviewers interpret an uncertain result?",
+          "description": "Review an example and explain what information a contributor would need.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "thread-7e00ae8b993f",
+        "kind": "thread",
+        "audit_id": "audit-58d6f6f74eb5",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179469+00:00",
+        "updated_at": "2026-12-16T11:49:46.179469+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "request_id": "request-bc8461435ad9",
+          "evaluation_ids": [
+            "evaluation-4b0053f9986e"
+          ],
+          "title": "What would count as a clear explanation?",
+          "description": "Compare the reasons behind the assessment.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "tool-dde525bc8e44",
+        "kind": "tool",
+        "audit_id": null,
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179581+00:00",
+        "updated_at": "2026-12-16T11:49:46.179581+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "version": "Demo 1",
+          "title": "Label Lens",
+          "description": "A fictional AI assistant suggesting labels for Wikidata items.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "audit-50a1fb7db667",
+        "kind": "audit",
+        "audit_id": null,
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179757+00:00",
+        "updated_at": "2026-12-16T11:49:46.179757+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "tool_id": "tool-dde525bc8e44",
+          "status": "Active",
+          "project": "Wikidata",
+          "language": "English",
+          "title": "Label suggestions",
+          "description": "Explore how suggestions handle ambiguous names.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "observation-c4bea20796bf",
+        "kind": "observation",
+        "audit_id": "audit-50a1fb7db667",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179864+00:00",
+        "updated_at": "2026-12-16T11:49:46.179864+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "A name could refer to two places",
+          "description": "The suggested label lacks geographic context.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "evidence-2d04cc4ad7bb",
+        "kind": "evidence",
+        "audit_id": "audit-50a1fb7db667",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179991+00:00",
+        "updated_at": "2026-12-16T11:49:46.179991+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "observation_id": "observation-c4bea20796bf",
+          "evidence_type": "Note",
+          "content": "Springfield",
+          "title": "Example label",
+          "description": "Invented suggestion",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "request-4e3283081617",
+        "kind": "request",
+        "audit_id": "audit-50a1fb7db667",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.180121+00:00",
+        "updated_at": "2026-12-16T11:49:46.180121+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "status": "Open",
+          "title": "Do suggestions distinguish similar names?",
+          "description": "Review how the tool handles ambiguity.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "criterion-3ada4253653d",
+        "kind": "criterion",
+        "audit_id": "audit-50a1fb7db667",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.180242+00:00",
+        "updated_at": "2026-12-16T11:49:46.180242+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "request_id": "request-4e3283081617",
+          "metric_type": "Qualitative",
+          "threshold": "A reviewer can distinguish both places.",
+          "title": "Distinguishable labels",
+          "description": "Check the geographic context.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "evaluation-e5d9e0682702",
+        "kind": "evaluation",
+        "audit_id": "audit-50a1fb7db667",
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.180393+00:00",
+        "updated_at": "2026-12-16T11:49:46.180393+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "request_id": "request-4e3283081617",
+          "criterion_id": "criterion-3ada4253653d",
+          "result": "Does not meet",
+          "title": "Location context missing",
+          "description": "The example supplies no distinguishing detail.",
           "synthetic": true
         }
       }
@@ -300,8 +454,7 @@
           "wikibase": "Item",
           "required": [
             "title",
-            "description",
-            "observation_ids"
+            "description"
           ]
         },
         "comment": {
@@ -311,6 +464,19 @@
             "title",
             "description",
             "thread_id"
+          ]
+        },
+        "request": {
+          "phawm": "Community evaluation request",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "status"
+          ],
+          "statuses": [
+            "Open",
+            "Closed"
           ]
         },
         "criterion": {
@@ -329,7 +495,6 @@
           "required": [
             "title",
             "description",
-            "effect_id",
             "criterion_id",
             "result"
           ]
@@ -350,7 +515,6 @@
           "required": [
             "title",
             "description",
-            "finding_ids",
             "status"
           ],
           "statuses": [
@@ -433,12 +597,12 @@
   "history": [
     {
       "sequence": 1,
-      "record_id": "tool-fe37db225a2a",
-      "at": "2026-12-03T13:57:16.472961+00:00",
+      "record_id": "tool-ca89aff012ab",
+      "at": "2026-12-16T11:49:46.176679+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "tool-fe37db225a2a",
+        "id": "tool-ca89aff012ab",
         "kind": "tool",
         "audit_id": null,
         "data": {
@@ -449,25 +613,25 @@
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.472961+00:00",
-        "updated_at": "2026-12-03T13:57:16.472961+00:00",
+        "created_at": "2026-12-16T11:49:46.176679+00:00",
+        "updated_at": "2026-12-16T11:49:46.176679+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 2,
-      "record_id": "audit-2d4af449349d",
-      "at": "2026-12-03T13:57:16.473487+00:00",
+      "record_id": "audit-58d6f6f74eb5",
+      "at": "2026-12-16T11:49:46.176923+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "audit-2d4af449349d",
+        "id": "audit-58d6f6f74eb5",
         "kind": "audit",
         "audit_id": null,
         "data": {
-          "title": "ProVe community audit",
+          "title": "ProVe evaluation",
           "description": "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing.",
-          "tool_id": "tool-fe37db225a2a",
+          "tool_id": "tool-ca89aff012ab",
           "status": "Active",
           "project": "Wikidata",
           "language": "English",
@@ -477,21 +641,21 @@
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473487+00:00",
-        "updated_at": "2026-12-03T13:57:16.473487+00:00",
+        "created_at": "2026-12-16T11:49:46.176923+00:00",
+        "updated_at": "2026-12-16T11:49:46.176923+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 3,
-      "record_id": "observation-0fe194e90f8b",
-      "at": "2026-12-03T13:57:16.473645+00:00",
+      "record_id": "observation-b4cf9d9f6515",
+      "at": "2026-12-16T11:49:46.177048+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "observation-0fe194e90f8b",
+        "id": "observation-b4cf9d9f6515",
         "kind": "observation",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "A result needs more context before a reviewer can act",
           "description": "FICTIONAL TEST CASE: Imagine ProVe returning NOT ENOUGH INFO for a reference. A reviewer cannot tell whether the source was inaccessible or the retrieved passage was inconclusive. This example asserts no actual ProVe behaviour or defect.",
@@ -504,49 +668,49 @@
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473645+00:00",
-        "updated_at": "2026-12-03T13:57:16.473645+00:00",
+        "created_at": "2026-12-16T11:49:46.177048+00:00",
+        "updated_at": "2026-12-16T11:49:46.177048+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 4,
-      "record_id": "evidence-b07da3793083",
-      "at": "2026-12-03T13:57:16.473822+00:00",
+      "record_id": "evidence-278619f7200a",
+      "at": "2026-12-16T11:49:46.177176+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "evidence-b07da3793083",
+        "id": "evidence-278619f7200a",
         "kind": "evidence",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Invented output for the local pilot",
-          "observation_id": "observation-0fe194e90f8b",
+          "observation_id": "observation-b4cf9d9f6515",
           "evidence_type": "Tool output",
           "content": "{\"synthetic\": true, \"result\": \"NOT ENOUGH INFO\", \"note\": \"Invented for interface testing; never returned by a running ProVe instance.\"}",
-          "source_version": "Fictional output; audit links to inspected source commit",
+          "source_version": "Fictional output; evaluation links to inspected source commit",
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473822+00:00",
-        "updated_at": "2026-12-03T13:57:16.473822+00:00",
+        "created_at": "2026-12-16T11:49:46.177176+00:00",
+        "updated_at": "2026-12-16T11:49:46.177176+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 5,
-      "record_id": "effect-d7d7f5c0a1d1",
-      "at": "2026-12-03T13:57:16.473970+00:00",
+      "record_id": "effect-ed65d7e61f12",
+      "at": "2026-12-16T11:49:46.177314+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "effect-d7d7f5c0a1d1",
+        "id": "effect-ed65d7e61f12",
         "kind": "effect",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Additional reference checking",
           "description": "In this hypothetical situation, unclear result context could add checking work.",
-          "observation_id": "observation-0fe194e90f8b",
+          "observation_id": "observation-b4cf9d9f6515",
           "occurrence": "Potential",
           "valence": "Harmful",
           "likelihood": 0.5,
@@ -555,68 +719,68 @@
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.473970+00:00",
-        "updated_at": "2026-12-03T13:57:16.473970+00:00",
+        "created_at": "2026-12-16T11:49:46.177314+00:00",
+        "updated_at": "2026-12-16T11:49:46.177314+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 6,
-      "record_id": "thread-bf2b0b3523f6",
-      "at": "2026-12-03T13:57:16.474191+00:00",
+      "record_id": "thread-ad0db745b613",
+      "at": "2026-12-16T11:49:46.177447+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "thread-bf2b0b3523f6",
+        "id": "thread-ad0db745b613",
         "kind": "thread",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "What would a reviewer need to know?",
           "description": "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case.",
           "observation_ids": [
-            "observation-0fe194e90f8b"
+            "observation-b4cf9d9f6515"
           ],
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474191+00:00",
-        "updated_at": "2026-12-03T13:57:16.474191+00:00",
+        "created_at": "2026-12-16T11:49:46.177447+00:00",
+        "updated_at": "2026-12-16T11:49:46.177447+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 7,
-      "record_id": "comment-215abed8586c",
-      "at": "2026-12-03T13:57:16.474327+00:00",
+      "record_id": "comment-5daf169e135c",
+      "at": "2026-12-16T11:49:46.177588+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "comment-215abed8586c",
+        "id": "comment-5daf169e135c",
         "kind": "comment",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "An alternative interpretation",
           "description": "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this.",
-          "thread_id": "thread-bf2b0b3523f6",
+          "thread_id": "thread-ad0db745b613",
           "stance": "Alternative interpretation",
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474327+00:00",
-        "updated_at": "2026-12-03T13:57:16.474327+00:00",
+        "created_at": "2026-12-16T11:49:46.177588+00:00",
+        "updated_at": "2026-12-16T11:49:46.177588+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 8,
-      "record_id": "criterion-3bc42fd7ce9f",
-      "at": "2026-12-03T13:57:16.474450+00:00",
+      "record_id": "criterion-248ecc4df3f6",
+      "at": "2026-12-16T11:49:46.177751+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "criterion-3bc42fd7ce9f",
+        "id": "criterion-248ecc4df3f6",
         "kind": "criterion",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Reviewers can explain an inconclusive result",
           "description": "Ask a reviewer to explain what the result means and what they would check next.",
@@ -626,142 +790,468 @@
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474450+00:00",
-        "updated_at": "2026-12-03T13:57:16.474450+00:00",
+        "created_at": "2026-12-16T11:49:46.177751+00:00",
+        "updated_at": "2026-12-16T11:49:46.177751+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 9,
-      "record_id": "evaluation-5fee96974648",
-      "at": "2026-12-03T13:57:16.474599+00:00",
+      "record_id": "evaluation-4b0053f9986e",
+      "at": "2026-12-16T11:49:46.177934+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "evaluation-5fee96974648",
+        "id": "evaluation-4b0053f9986e",
         "kind": "evaluation",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Needs a real example",
           "description": "A fictional output cannot establish whether this criterion is met in ProVe.",
-          "effect_id": "effect-d7d7f5c0a1d1",
-          "criterion_id": "criterion-3bc42fd7ce9f",
+          "effect_id": "effect-ed65d7e61f12",
+          "criterion_id": "criterion-248ecc4df3f6",
           "result": "Uncertain",
           "evidence_ids": [
-            "evidence-b07da3793083"
+            "evidence-278619f7200a"
           ],
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474599+00:00",
-        "updated_at": "2026-12-03T13:57:16.474599+00:00",
+        "created_at": "2026-12-16T11:49:46.177934+00:00",
+        "updated_at": "2026-12-16T11:49:46.177934+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 10,
-      "record_id": "finding-97f2ee6bdfa0",
-      "at": "2026-12-03T13:57:16.474833+00:00",
+      "record_id": "finding-9c2c2b57fa96",
+      "at": "2026-12-16T11:49:46.178163+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "finding-97f2ee6bdfa0",
+        "id": "finding-9c2c2b57fa96",
         "kind": "finding",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Context is a question to investigate",
           "description": "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance.",
           "observation_ids": [
-            "observation-0fe194e90f8b"
+            "observation-b4cf9d9f6515"
           ],
           "evidence_ids": [
-            "evidence-b07da3793083"
+            "evidence-278619f7200a"
           ],
           "thread_ids": [
-            "thread-bf2b0b3523f6"
+            "thread-ad0db745b613"
           ],
           "uncertainty": "Entirely synthetic; requires real participant evidence.",
           "dissent": "NOT ENOUGH INFO may already communicate the appropriate limitation.",
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474833+00:00",
-        "updated_at": "2026-12-03T13:57:16.474833+00:00",
+        "created_at": "2026-12-16T11:49:46.178163+00:00",
+        "updated_at": "2026-12-16T11:49:46.178163+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 11,
-      "record_id": "recommendation-2a53e28f92c4",
-      "at": "2026-12-03T13:57:16.474962+00:00",
+      "record_id": "recommendation-acf419d46834",
+      "at": "2026-12-16T11:49:46.178317+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "recommendation-2a53e28f92c4",
+        "id": "recommendation-acf419d46834",
         "kind": "recommendation",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Review one real result with contributors",
           "description": "Use a real reference and output to investigate this question before proposing a product change.",
           "finding_ids": [
-            "finding-97f2ee6bdfa0"
+            "finding-9c2c2b57fa96"
           ],
           "status": "Proposed",
           "target": "Pilot facilitators",
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.474962+00:00",
-        "updated_at": "2026-12-03T13:57:16.474962+00:00",
+        "created_at": "2026-12-16T11:49:46.178317+00:00",
+        "updated_at": "2026-12-16T11:49:46.178317+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 12,
-      "record_id": "response-9ff134ddafc6",
-      "at": "2026-12-03T13:57:16.475124+00:00",
+      "record_id": "response-4f1831c25748",
+      "at": "2026-12-16T11:49:46.178443+00:00",
       "actor": "Fictional example",
       "action": "created",
       "snapshot": {
-        "id": "response-9ff134ddafc6",
+        "id": "response-4f1831c25748",
         "kind": "response",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Example facilitator response",
           "description": "FICTIONAL: We will collect a real example during the pilot. This is not a statement from a developer or project team.",
-          "recommendation_id": "recommendation-2a53e28f92c4",
+          "recommendation_id": "recommendation-acf419d46834",
           "resulting_status": "Under consideration",
           "synthetic": true
         },
         "revision": 1,
-        "created_at": "2026-12-03T13:57:16.475124+00:00",
-        "updated_at": "2026-12-03T13:57:16.475124+00:00",
+        "created_at": "2026-12-16T11:49:46.178443+00:00",
+        "updated_at": "2026-12-16T11:49:46.178443+00:00",
         "created_by": "Fictional example"
       }
     },
     {
       "sequence": 13,
-      "record_id": "recommendation-2a53e28f92c4",
-      "at": "2026-12-03T13:57:16.475186+00:00",
+      "record_id": "recommendation-acf419d46834",
+      "at": "2026-12-16T11:49:46.178489+00:00",
       "actor": "Fictional example",
       "action": "status changed by response",
       "snapshot": {
-        "id": "recommendation-2a53e28f92c4",
+        "id": "recommendation-acf419d46834",
         "kind": "recommendation",
-        "audit_id": "audit-2d4af449349d",
+        "audit_id": "audit-58d6f6f74eb5",
         "data": {
           "title": "Review one real result with contributors",
           "description": "Use a real reference and output to investigate this question before proposing a product change.",
           "finding_ids": [
-            "finding-97f2ee6bdfa0"
+            "finding-9c2c2b57fa96"
           ],
           "status": "Under consideration",
           "target": "Pilot facilitators",
           "synthetic": true
         },
         "revision": 2,
-        "created_at": "2026-12-03T13:57:16.474962+00:00",
-        "updated_at": "2026-12-03T13:57:16.475186+00:00",
+        "created_at": "2026-12-16T11:49:46.178317+00:00",
+        "updated_at": "2026-12-16T11:49:46.178489+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 14,
+      "record_id": "request-bc8461435ad9",
+      "at": "2026-12-16T11:49:46.178661+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "request-bc8461435ad9",
+        "kind": "request",
+        "audit_id": "audit-58d6f6f74eb5",
+        "data": {
+          "status": "Open",
+          "title": "Can reviewers interpret an uncertain result?",
+          "description": "Review an example and explain what information a contributor would need.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.178661+00:00",
+        "updated_at": "2026-12-16T11:49:46.178661+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 15,
+      "record_id": "criterion-248ecc4df3f6",
+      "at": "2026-12-16T11:49:46.178824+00:00",
+      "actor": "Fictional example",
+      "action": "edited",
+      "snapshot": {
+        "id": "criterion-248ecc4df3f6",
+        "kind": "criterion",
+        "audit_id": "audit-58d6f6f74eb5",
+        "data": {
+          "title": "Reviewers can explain an inconclusive result",
+          "description": "Ask a reviewer to explain what the result means and what they would check next.",
+          "metric_type": "Qualitative",
+          "threshold": "Reviewer can distinguish missing evidence from a contradicted claim.",
+          "method": "Human review of a result with its source context",
+          "synthetic": true,
+          "request_id": "request-bc8461435ad9"
+        },
+        "revision": 2,
+        "created_at": "2026-12-16T11:49:46.177751+00:00",
+        "updated_at": "2026-12-16T11:49:46.178824+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 16,
+      "record_id": "evaluation-4b0053f9986e",
+      "at": "2026-12-16T11:49:46.179025+00:00",
+      "actor": "Fictional example",
+      "action": "edited",
+      "snapshot": {
+        "id": "evaluation-4b0053f9986e",
+        "kind": "evaluation",
+        "audit_id": "audit-58d6f6f74eb5",
+        "data": {
+          "title": "Needs a real example",
+          "description": "A fictional output cannot establish whether this criterion is met in ProVe.",
+          "effect_id": "effect-ed65d7e61f12",
+          "criterion_id": "criterion-248ecc4df3f6",
+          "result": "Uncertain",
+          "evidence_ids": [
+            "evidence-278619f7200a"
+          ],
+          "synthetic": true,
+          "request_id": "request-bc8461435ad9"
+        },
+        "revision": 2,
+        "created_at": "2026-12-16T11:49:46.177934+00:00",
+        "updated_at": "2026-12-16T11:49:46.179025+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 17,
+      "record_id": "finding-9c2c2b57fa96",
+      "at": "2026-12-16T11:49:46.179200+00:00",
+      "actor": "Fictional example",
+      "action": "edited",
+      "snapshot": {
+        "id": "finding-9c2c2b57fa96",
+        "kind": "finding",
+        "audit_id": "audit-58d6f6f74eb5",
+        "data": {
+          "title": "Context is a question to investigate",
+          "description": "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance.",
+          "observation_ids": [
+            "observation-b4cf9d9f6515"
+          ],
+          "evidence_ids": [
+            "evidence-278619f7200a"
+          ],
+          "thread_ids": [
+            "thread-ad0db745b613"
+          ],
+          "uncertainty": "Entirely synthetic; requires real participant evidence.",
+          "dissent": "NOT ENOUGH INFO may already communicate the appropriate limitation.",
+          "synthetic": true,
+          "evaluation_ids": [
+            "evaluation-4b0053f9986e"
+          ]
+        },
+        "revision": 2,
+        "created_at": "2026-12-16T11:49:46.178163+00:00",
+        "updated_at": "2026-12-16T11:49:46.179200+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 18,
+      "record_id": "recommendation-acf419d46834",
+      "at": "2026-12-16T11:49:46.179329+00:00",
+      "actor": "Fictional example",
+      "action": "edited",
+      "snapshot": {
+        "id": "recommendation-acf419d46834",
+        "kind": "recommendation",
+        "audit_id": "audit-58d6f6f74eb5",
+        "data": {
+          "title": "Review one real result with contributors",
+          "description": "Use a real reference and output to investigate this question before proposing a product change.",
+          "finding_ids": [
+            "finding-9c2c2b57fa96"
+          ],
+          "status": "Under consideration",
+          "target": "Pilot facilitators",
+          "synthetic": true,
+          "evaluation_ids": [
+            "evaluation-4b0053f9986e"
+          ]
+        },
+        "revision": 3,
+        "created_at": "2026-12-16T11:49:46.178317+00:00",
+        "updated_at": "2026-12-16T11:49:46.179329+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 19,
+      "record_id": "thread-7e00ae8b993f",
+      "at": "2026-12-16T11:49:46.179469+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "thread-7e00ae8b993f",
+        "kind": "thread",
+        "audit_id": "audit-58d6f6f74eb5",
+        "data": {
+          "request_id": "request-bc8461435ad9",
+          "evaluation_ids": [
+            "evaluation-4b0053f9986e"
+          ],
+          "title": "What would count as a clear explanation?",
+          "description": "Compare the reasons behind the assessment.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179469+00:00",
+        "updated_at": "2026-12-16T11:49:46.179469+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 20,
+      "record_id": "tool-dde525bc8e44",
+      "at": "2026-12-16T11:49:46.179581+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "tool-dde525bc8e44",
+        "kind": "tool",
+        "audit_id": null,
+        "data": {
+          "version": "Demo 1",
+          "title": "Label Lens",
+          "description": "A fictional AI assistant suggesting labels for Wikidata items.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179581+00:00",
+        "updated_at": "2026-12-16T11:49:46.179581+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 21,
+      "record_id": "audit-50a1fb7db667",
+      "at": "2026-12-16T11:49:46.179757+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "audit-50a1fb7db667",
+        "kind": "audit",
+        "audit_id": null,
+        "data": {
+          "tool_id": "tool-dde525bc8e44",
+          "status": "Active",
+          "project": "Wikidata",
+          "language": "English",
+          "title": "Label suggestions",
+          "description": "Explore how suggestions handle ambiguous names.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179757+00:00",
+        "updated_at": "2026-12-16T11:49:46.179757+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 22,
+      "record_id": "observation-c4bea20796bf",
+      "at": "2026-12-16T11:49:46.179864+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "observation-c4bea20796bf",
+        "kind": "observation",
+        "audit_id": "audit-50a1fb7db667",
+        "data": {
+          "title": "A name could refer to two places",
+          "description": "The suggested label lacks geographic context.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179864+00:00",
+        "updated_at": "2026-12-16T11:49:46.179864+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 23,
+      "record_id": "evidence-2d04cc4ad7bb",
+      "at": "2026-12-16T11:49:46.179991+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "evidence-2d04cc4ad7bb",
+        "kind": "evidence",
+        "audit_id": "audit-50a1fb7db667",
+        "data": {
+          "observation_id": "observation-c4bea20796bf",
+          "evidence_type": "Note",
+          "content": "Springfield",
+          "title": "Example label",
+          "description": "Invented suggestion",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.179991+00:00",
+        "updated_at": "2026-12-16T11:49:46.179991+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 24,
+      "record_id": "request-4e3283081617",
+      "at": "2026-12-16T11:49:46.180121+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "request-4e3283081617",
+        "kind": "request",
+        "audit_id": "audit-50a1fb7db667",
+        "data": {
+          "status": "Open",
+          "title": "Do suggestions distinguish similar names?",
+          "description": "Review how the tool handles ambiguity.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.180121+00:00",
+        "updated_at": "2026-12-16T11:49:46.180121+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 25,
+      "record_id": "criterion-3ada4253653d",
+      "at": "2026-12-16T11:49:46.180242+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "criterion-3ada4253653d",
+        "kind": "criterion",
+        "audit_id": "audit-50a1fb7db667",
+        "data": {
+          "request_id": "request-4e3283081617",
+          "metric_type": "Qualitative",
+          "threshold": "A reviewer can distinguish both places.",
+          "title": "Distinguishable labels",
+          "description": "Check the geographic context.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.180242+00:00",
+        "updated_at": "2026-12-16T11:49:46.180242+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 26,
+      "record_id": "evaluation-e5d9e0682702",
+      "at": "2026-12-16T11:49:46.180393+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "evaluation-e5d9e0682702",
+        "kind": "evaluation",
+        "audit_id": "audit-50a1fb7db667",
+        "data": {
+          "request_id": "request-4e3283081617",
+          "criterion_id": "criterion-3ada4253653d",
+          "result": "Does not meet",
+          "title": "Location context missing",
+          "description": "The example supplies no distinguishing detail.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-16T11:49:46.180393+00:00",
+        "updated_at": "2026-12-16T11:49:46.180393+00:00",
         "created_by": "Fictional example"
       }
     }

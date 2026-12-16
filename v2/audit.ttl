@@ -1,203 +1,236 @@
 # PHAWM Community Workbench RDF; current visible records, unverified identities.
-<urn:phawm:auditing:audit-2d4af449349d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditing> .
-<urn:phawm:auditing:audit-2d4af449349d> <http://www.w3.org/ns/prov#generated> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/conformsTo> <https://gerritq.github.io/phawm-workbench/ontology.ttl> .
-<urn:phawm:record:tool-fe37db225a2a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Tool> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/identifier> "tool-fe37db225a2a"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/title> "ProVe"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/description> "Provenance verification for Wikidata claims. Pilot tracks the latest main commit inspected on 1 December 2026; no ProVe execution is performed here."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditor> .
-<urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> <http://www.w3.org/2000/01/rdf-schema#label> "Fictional example"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> <https://gerritq.github.io/phawm-workbench/ontology.ttl#identityStatus> "Unverified local label"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> <https://gerritq.github.io/phawm-workbench/ontology.ttl#participatedIn> <urn:phawm:auditing:audit-2d4af449349d> .
-<urn:phawm:auditing:audit-2d4af449349d> <http://www.w3.org/ns/prov#wasAssociatedWith> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.472961+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.472961+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:tool-fe37db225a2a> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:tool-fe37db225a2a> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:tool-fe37db225a2a> <https://gerritq.github.io/phawm-workbench/ontology.ttl#version> "a22ce2e382fdf9420edff5cb95696544a3075ca3"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:tool-fe37db225a2a> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:tool-fe37db225a2a> <https://gerritq.github.io/phawm-workbench/ontology.ttl#url> "https://github.com/King-s-Knowledge-Graph-Lab/ProVe"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/identifier> "audit-2d4af449349d"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/title> "ProVe community audit"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/description> "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.473487+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.473487+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:audit-2d4af449349d> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#auditsTool> <urn:phawm:record:tool-fe37db225a2a> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#status> "Active"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#project> "Wikidata"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#language> "English"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#community> "Wikidata contributors"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#policies> "Wikidata:Verifiability"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#workflow> "Reviewing references"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Observation> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/identifier> "observation-0fe194e90f8b"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/title> "A result needs more context before a reviewer can act"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/description> "FICTIONAL TEST CASE: Imagine ProVe returning NOT ENOUGH INFO for a reference. A reviewer cannot tell whether the source was inaccessible or the retrieved passage was inconclusive. This example asserts no actual ProVe behaviour or defect."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.473645+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.473645+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:observation-0fe194e90f8b> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:observation-0fe194e90f8b> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:observation-0fe194e90f8b> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#project> "Wikidata"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#language> "English"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#community> "Wikidata contributors"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#workflow> "Reviewing references"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#affected_groups> "Editors; patrollers"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#uncertainty> "No real output has been tested."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:observation-0fe194e90f8b> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:evidence-b07da3793083> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Evidence> .
-<urn:phawm:record:evidence-b07da3793083> <http://purl.org/dc/terms/identifier> "evidence-b07da3793083"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evidence-b07da3793083> <http://purl.org/dc/terms/title> "Invented output for the local pilot"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evidence-b07da3793083> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:evidence-b07da3793083> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.473822+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:evidence-b07da3793083> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.473822+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:evidence-b07da3793083> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:evidence-b07da3793083> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:evidence-b07da3793083> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <urn:phawm:record:observation-0fe194e90f8b> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#evidence_type> "Tool output"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#content> "{\"synthetic\": true, \"result\": \"NOT ENOUGH INFO\", \"note\": \"Invented for interface testing; never returned by a running ProVe instance.\"}"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#source_version> "Fictional output; audit links to inspected source commit"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evidence-b07da3793083> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Effect> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/identifier> "effect-d7d7f5c0a1d1"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/title> "Additional reference checking"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/description> "In this hypothetical situation, unclear result context could add checking work."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.473970+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.473970+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:effect-d7d7f5c0a1d1> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:effect-d7d7f5c0a1d1> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <urn:phawm:record:observation-0fe194e90f8b> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#affected_groups> "Wikidata reference reviewers"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#occurrence> "Potential"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#valence> "Harmful"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#likelihood> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> .
-<urn:phawm:record:effect-d7d7f5c0a1d1> <https://gerritq.github.io/phawm-workbench/ontology.ttl#magnitude> "0.3"^^<http://www.w3.org/2001/XMLSchema#double> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Discussion> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/identifier> "thread-bf2b0b3523f6"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/title> "What would a reviewer need to know?"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/description> "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.474191+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.474191+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:thread-bf2b0b3523f6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:thread-bf2b0b3523f6> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:thread-bf2b0b3523f6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:thread-bf2b0b3523f6> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:thread-bf2b0b3523f6> .
-<urn:phawm:record:thread-bf2b0b3523f6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <urn:phawm:record:observation-0fe194e90f8b> .
-<urn:phawm:record:thread-bf2b0b3523f6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:comment-215abed8586c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Comment> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/identifier> "comment-215abed8586c"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/title> "An alternative interpretation"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/description> "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.474327+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.474327+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:comment-215abed8586c> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:comment-215abed8586c> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:comment-215abed8586c> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:comment-215abed8586c> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:comment-215abed8586c> .
-<urn:phawm:record:comment-215abed8586c> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasDiscussion> <urn:phawm:record:thread-bf2b0b3523f6> .
-<urn:phawm:record:comment-215abed8586c> <https://gerritq.github.io/phawm-workbench/ontology.ttl#stance> "Alternative interpretation"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:comment-215abed8586c> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Criterion> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/identifier> "criterion-3bc42fd7ce9f"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/title> "Reviewers can explain an inconclusive result"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/description> "Ask a reviewer to explain what the result means and what they would check next."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.474450+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.474450+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:criterion-3bc42fd7ce9f> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:criterion-3bc42fd7ce9f> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <https://gerritq.github.io/phawm-workbench/ontology.ttl#metric_type> "Qualitative"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <https://gerritq.github.io/phawm-workbench/ontology.ttl#threshold> "Reviewer can distinguish missing evidence from a contradicted claim."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <https://gerritq.github.io/phawm-workbench/ontology.ttl#method> "Human review of a result with its source context"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:criterion-3bc42fd7ce9f> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:evaluation-5fee96974648> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Evaluation> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/identifier> "evaluation-5fee96974648"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/title> "Needs a real example"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/description> "A fictional output cannot establish whether this criterion is met in ProVe."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.474599+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.474599+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:evaluation-5fee96974648> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:evaluation-5fee96974648> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:evaluation-5fee96974648> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEffect> <urn:phawm:record:effect-d7d7f5c0a1d1> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEvidence> <urn:phawm:record:evidence-b07da3793083> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasCriterion> <urn:phawm:record:criterion-3bc42fd7ce9f> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#result> "Uncertain"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:evaluation-5fee96974648> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Finding> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/identifier> "finding-97f2ee6bdfa0"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/title> "Context is a question to investigate"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/description> "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.474833+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.474833+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:finding-97f2ee6bdfa0> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:finding-97f2ee6bdfa0> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <urn:phawm:record:observation-0fe194e90f8b> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEvidence> <urn:phawm:record:evidence-b07da3793083> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasDiscussion> <urn:phawm:record:thread-bf2b0b3523f6> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#uncertainty> "Entirely synthetic; requires real participant evidence."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#dissent> "NOT ENOUGH INFO may already communicate the appropriate limitation."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:finding-97f2ee6bdfa0> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Recommendation> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/identifier> "recommendation-2a53e28f92c4"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/title> "Review one real result with contributors"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/description> "Use a real reference and output to investigate this question before proposing a product change."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.474962+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.475186+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:recommendation-2a53e28f92c4> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:recommendation-2a53e28f92c4> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasFinding> <urn:phawm:record:finding-97f2ee6bdfa0> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <https://gerritq.github.io/phawm-workbench/ontology.ttl#status> "Under consideration"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <https://gerritq.github.io/phawm-workbench/ontology.ttl#target> "Pilot facilitators"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:recommendation-2a53e28f92c4> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
-<urn:phawm:record:response-9ff134ddafc6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Response> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/identifier> "response-9ff134ddafc6"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/title> "Example facilitator response"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/description> "FICTIONAL: We will collect a real example during the pilot. This is not a statement from a developer or project team."^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/created> "2026-12-03T13:57:16.475124+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/modified> "2026-12-03T13:57:16.475124+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
-<urn:phawm:record:response-9ff134ddafc6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
-<urn:phawm:record:response-9ff134ddafc6> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:7fe1593a-d688-5ac0-9713-03dd62cb595e> .
-<urn:phawm:record:response-9ff134ddafc6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <urn:phawm:record:audit-2d4af449349d> .
-<urn:phawm:record:audit-2d4af449349d> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <urn:phawm:record:response-9ff134ddafc6> .
-<urn:phawm:record:audit-2d4af449349d> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:response-9ff134ddafc6> .
-<urn:phawm:record:response-9ff134ddafc6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecommendation> <urn:phawm:record:recommendation-2a53e28f92c4> .
-<urn:phawm:record:response-9ff134ddafc6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#resulting_status> "Under consideration"^^<http://www.w3.org/2001/XMLSchema#string> .
-<urn:phawm:record:response-9ff134ddafc6> <https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:auditing:audit-58d6f6f74eb5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Auditing> .
+<urn:phawm:auditing:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#generated> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/conformsTo> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl> .
+<urn:phawm:record:tool-ca89aff012ab> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Tool> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/identifier> "tool-ca89aff012ab"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/title> "ProVe"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/description> "Provenance verification for Wikidata claims. Pilot tracks the latest main commit inspected on 1 December 2026; no ProVe execution is performed here."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Auditor> .
+<urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> <http://www.w3.org/2000/01/rdf-schema#label> "Fictional example"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#identityStatus> "Unverified local label"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#participatedIn> <urn:phawm:auditing:audit-58d6f6f74eb5> .
+<urn:phawm:auditing:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#wasAssociatedWith> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.176679+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.176679+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:tool-ca89aff012ab> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:tool-ca89aff012ab> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:tool-ca89aff012ab> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#version> "a22ce2e382fdf9420edff5cb95696544a3075ca3"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:tool-ca89aff012ab> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:tool-ca89aff012ab> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#url> "https://github.com/King-s-Knowledge-Graph-Lab/ProVe"^^<http://www.w3.org/2001/XMLSchema#anyURI> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Audit> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/identifier> "audit-58d6f6f74eb5"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/title> "ProVe evaluation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/description> "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.176923+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.176923+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#auditsTool> <urn:phawm:record:tool-ca89aff012ab> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#status> "Active"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#project> "Wikidata"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#language> "English"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#community> "Wikidata contributors"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#policies> "Wikidata:Verifiability"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#workflow> "Reviewing references"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Observation> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/identifier> "observation-b4cf9d9f6515"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/title> "A result needs more context before a reviewer can act"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/description> "FICTIONAL TEST CASE: Imagine ProVe returning NOT ENOUGH INFO for a reference. A reviewer cannot tell whether the source was inaccessible or the retrieved passage was inconclusive. This example asserts no actual ProVe behaviour or defect."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177048+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.177048+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:observation-b4cf9d9f6515> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:observation-b4cf9d9f6515> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:observation-b4cf9d9f6515> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#project> "Wikidata"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#language> "English"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#community> "Wikidata contributors"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#workflow> "Reviewing references"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#affected_groups> "Editors; patrollers"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#uncertainty> "No real output has been tested."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:observation-b4cf9d9f6515> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:evidence-278619f7200a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Evidence> .
+<urn:phawm:record:evidence-278619f7200a> <http://purl.org/dc/terms/identifier> "evidence-278619f7200a"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evidence-278619f7200a> <http://purl.org/dc/terms/title> "Invented output for the local pilot"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evidence-278619f7200a> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:evidence-278619f7200a> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177176+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:evidence-278619f7200a> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.177176+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:evidence-278619f7200a> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:evidence-278619f7200a> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:evidence-278619f7200a> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasObservation> <urn:phawm:record:observation-b4cf9d9f6515> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#evidence_type> "Tool output"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#content> "{\"synthetic\": true, \"result\": \"NOT ENOUGH INFO\", \"note\": \"Invented for interface testing; never returned by a running ProVe instance.\"}"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#source_version> "Fictional output; evaluation links to inspected source commit"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evidence-278619f7200a> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Effect> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/identifier> "effect-ed65d7e61f12"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/title> "Additional reference checking"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/description> "In this hypothetical situation, unclear result context could add checking work."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177314+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.177314+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:effect-ed65d7e61f12> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:effect-ed65d7e61f12> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:effect-ed65d7e61f12> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasObservation> <urn:phawm:record:observation-b4cf9d9f6515> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#affected_groups> "Wikidata reference reviewers"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#occurrence> "Potential"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#valence> "Harmful"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#likelihood> "0.5"^^<http://www.w3.org/2001/XMLSchema#double> .
+<urn:phawm:record:effect-ed65d7e61f12> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#magnitude> "0.3"^^<http://www.w3.org/2001/XMLSchema#double> .
+<urn:phawm:record:thread-ad0db745b613> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Discussion> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/identifier> "thread-ad0db745b613"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/title> "What would a reviewer need to know?"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/description> "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177447+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.177447+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:thread-ad0db745b613> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:thread-ad0db745b613> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:thread-ad0db745b613> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:thread-ad0db745b613> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:thread-ad0db745b613> .
+<urn:phawm:record:thread-ad0db745b613> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasObservation> <urn:phawm:record:observation-b4cf9d9f6515> .
+<urn:phawm:record:thread-ad0db745b613> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:comment-5daf169e135c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Comment> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/identifier> "comment-5daf169e135c"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/title> "An alternative interpretation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/description> "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177588+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.177588+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:comment-5daf169e135c> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:comment-5daf169e135c> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:comment-5daf169e135c> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:comment-5daf169e135c> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:comment-5daf169e135c> .
+<urn:phawm:record:comment-5daf169e135c> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasDiscussion> <urn:phawm:record:thread-ad0db745b613> .
+<urn:phawm:record:comment-5daf169e135c> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#stance> "Alternative interpretation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:comment-5daf169e135c> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Criterion> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/identifier> "criterion-248ecc4df3f6"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/title> "Reviewers can explain an inconclusive result"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/description> "Ask a reviewer to explain what the result means and what they would check next."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177751+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.178824+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:criterion-248ecc4df3f6> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:criterion-248ecc4df3f6> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:criterion-248ecc4df3f6> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#forRequest> <urn:phawm:record:request-bc8461435ad9> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#metric_type> "Qualitative"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#threshold> "Reviewer can distinguish missing evidence from a contradicted claim."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#method> "Human review of a result with its source context"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:criterion-248ecc4df3f6> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Evaluation> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/identifier> "evaluation-4b0053f9986e"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/title> "Needs a real example"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/description> "A fictional output cannot establish whether this criterion is met in ProVe."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.177934+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.179025+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:evaluation-4b0053f9986e> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:evaluation-4b0053f9986e> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:evaluation-4b0053f9986e> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#forRequest> <urn:phawm:record:request-bc8461435ad9> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasEffect> <urn:phawm:record:effect-ed65d7e61f12> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasEvidence> <urn:phawm:record:evidence-278619f7200a> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasCriterion> <urn:phawm:record:criterion-248ecc4df3f6> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#result> "Uncertain"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:evaluation-4b0053f9986e> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Finding> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/identifier> "finding-9c2c2b57fa96"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/title> "Context is a question to investigate"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/description> "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.178163+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.179200+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:finding-9c2c2b57fa96> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:finding-9c2c2b57fa96> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:finding-9c2c2b57fa96> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasEvaluation> <urn:phawm:record:evaluation-4b0053f9986e> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasObservation> <urn:phawm:record:observation-b4cf9d9f6515> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasEvidence> <urn:phawm:record:evidence-278619f7200a> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasDiscussion> <urn:phawm:record:thread-ad0db745b613> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#uncertainty> "Entirely synthetic; requires real participant evidence."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#dissent> "NOT ENOUGH INFO may already communicate the appropriate limitation."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:finding-9c2c2b57fa96> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:recommendation-acf419d46834> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Recommendation> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/identifier> "recommendation-acf419d46834"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/title> "Review one real result with contributors"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/description> "Use a real reference and output to investigate this question before proposing a product change."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.178317+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.179329+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:recommendation-acf419d46834> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:recommendation-acf419d46834> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:recommendation-acf419d46834> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasEvaluation> <urn:phawm:record:evaluation-4b0053f9986e> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasFinding> <urn:phawm:record:finding-9c2c2b57fa96> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#status> "Under consideration"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#target> "Pilot facilitators"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:recommendation-acf419d46834> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:response-4f1831c25748> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Response> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/identifier> "response-4f1831c25748"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/title> "Example facilitator response"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/description> "FICTIONAL: We will collect a real example during the pilot. This is not a statement from a developer or project team."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.178443+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.178443+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:response-4f1831c25748> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:response-4f1831c25748> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:response-4f1831c25748> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:response-4f1831c25748> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:response-4f1831c25748> .
+<urn:phawm:record:response-4f1831c25748> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecommendation> <urn:phawm:record:recommendation-acf419d46834> .
+<urn:phawm:record:response-4f1831c25748> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#resulting_status> "Under consideration"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:response-4f1831c25748> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:request-bc8461435ad9> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#EvaluationRequest> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/identifier> "request-bc8461435ad9"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/title> "Can reviewers interpret an uncertain result?"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/description> "Review an example and explain what information a contributor would need."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.178661+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.178661+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:request-bc8461435ad9> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:request-bc8461435ad9> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:request-bc8461435ad9> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:request-bc8461435ad9> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:request-bc8461435ad9> .
+<urn:phawm:record:request-bc8461435ad9> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#status> "Open"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:request-bc8461435ad9> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#Discussion> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/identifier> "thread-7e00ae8b993f"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/title> "What would count as a clear explanation?"^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/description> "Compare the reasons behind the assessment."^^<http://www.w3.org/2001/XMLSchema#string> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/creator> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/created> "2026-12-16T11:49:46.179469+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/modified> "2026-12-16T11:49:46.179469+00:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
+<urn:phawm:record:thread-7e00ae8b993f> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#revision> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<urn:phawm:record:thread-7e00ae8b993f> <http://purl.org/dc/terms/contributor> <urn:phawm:auditor:429b0390-ffe6-5a5d-b100-42cc26ddf138> .
+<urn:phawm:record:thread-7e00ae8b993f> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#inAudit> <urn:phawm:record:audit-58d6f6f74eb5> .
+<urn:phawm:record:audit-58d6f6f74eb5> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasRecord> <urn:phawm:record:thread-7e00ae8b993f> .
+<urn:phawm:record:audit-58d6f6f74eb5> <http://www.w3.org/ns/prov#hadMember> <urn:phawm:record:thread-7e00ae8b993f> .
+<urn:phawm:record:thread-7e00ae8b993f> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#forRequest> <urn:phawm:record:request-bc8461435ad9> .
+<urn:phawm:record:thread-7e00ae8b993f> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#hasEvaluation> <urn:phawm:record:evaluation-4b0053f9986e> .
+<urn:phawm:record:thread-7e00ae8b993f> <https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#synthetic> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
