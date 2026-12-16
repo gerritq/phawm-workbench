@@ -861,7 +861,23 @@ h1 {
 }
 .tabs a:hover {background:#f1e7fb}
 .tabs a[aria-current] {background:var(--primary);color:white}
-.journeys {margin-bottom:24px}
+/* Keep the overview cards aligned, including when both rows stack. */
+#page-content:has(> .journeys) {
+  --card-space:24px}
+@media(max-width:760px) {
+  #page-content:has(> .journeys) {
+    --card-space:22px}
+}
+.journeys, .journeys + .hero {
+  margin-bottom:var(--card-space)}
+.journeys, .journeys ~ .settings-grid {
+  gap:var(--card-space)}
+.journeys ~ .settings-grid > .panel {
+  margin-bottom:0}
+.journeys .setting,
+.journeys ~ .hero > div,
+.journeys ~ .settings-grid :is(.panel-head,.record,.empty) {
+  padding:var(--card-space)}
 .journeys .setting {border-top:4px solid var(--brand-lilac)}
 .journeys .setting + .setting {border-top-color:var(--brand-cyan)}
 .journeys h2 {margin-top:10px}

@@ -53,6 +53,8 @@ def build(output):
                           "<title>PHAWM · Read-only demo</title>")
     version = hashlib.sha256((output / "app.js").read_bytes()).hexdigest()[:12]
     index = index.replace('src="./app.js"', f'src="./app.js?v={version}"')
+    css_version = hashlib.sha256((output / "styles.css").read_bytes()).hexdigest()[:12]
+    index = index.replace('href="./styles.css"', f'href="./styles.css?v={css_version}"')
     (output / "index.html").write_text(index)
     payload = {"state": {"records": records, "reports": [], "files": [], "schema": SCHEMA, "wikibase": None},
                "history": exported["history"]}
