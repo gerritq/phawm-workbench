@@ -7,7 +7,7 @@ read-only demo offers the same formats for its fictional example.
 
 ## Vocabulary, version 0.1.0
 
-Namespace: `https://gerritq.github.io/phawm-workbench/ontology.ttl#`
+Namespace: `https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#`
 
 The downloadable [ontology](ontology.ttl) defines OWL classes and properties with
 RDFS labels, comments and ranges. This is a pilot community vocabulary, **not an
@@ -38,6 +38,8 @@ latest revision's actor when history is available. Creation/modification dates
 and current revision numbers are included. This is a current-state export,
 **not a complete provenance or revision-history archive**. JSON backups retain
 full history and file bytes.
+
+V2 adds EvaluationRequest, forRequest and hasEvaluation. An assessment requires a criterion and may refer directly to the selected tool workspace without an effect.
 
 ## Identifiers and a future Wikibase server
 

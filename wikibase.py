@@ -19,13 +19,14 @@ from credentials import CredentialStoreError, KeychainStore
 
 
 ORIGIN = "https://phawm-sandbox.wikibase.cloud"
-PREFIX = "PHAWM/CommunityWorkbench"
+PREFIX = "PHAWM/CommunityWorkbenchV2"
 MANIFEST_TITLE = PREFIX + "/schema"
 UPLOAD_TYPES = {"image/png": ".png", "image/jpeg": ".jpg", "application/pdf": ".pdf"}
 ATTACHMENT_FIELDS = {"attachment_url", "attachment_page", "attachment_name", "attachment_mime",
                      "attachment_sha256", "attachment_size", "attachment_creator", "attachment_created_at",
                      "attachment_note"}
 LINK_FIELDS = {
+    "request_id", "evaluation_ids",
     "tool_id", "observation_id", "observation_ids", "effect_id", "effect_ids", "evidence_ids",
     "thread_id", "thread_ids", "finding_ids", "criterion_id", "recommendation_id", "reply_to", "audit_id",
 }

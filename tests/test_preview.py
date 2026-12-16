@@ -26,7 +26,11 @@ class PreviewTests(unittest.TestCase):
             output = project / "preview"
             with patch("scripts.build_preview.ROOT", project):
                 data = build(output)
-            self.assertEqual(len(data["state"]["records"]), 12)
+            self.assertEqual(sum(r["kind"] == "tool" for r in data["state"]["records"]), 2)
+            for ext in ("html", "ttl", "jsonld"):
+                first = output / ("report.html" if ext == "html" else "audit." + ext)
+                self.assertNotIn("Label Lens", first.read_text())
+                self.assertIn("Label Lens" if ext != "html" else "Label suggestions", (output / ("second." + ext)).read_text())
             self.assertTrue(all(r["data"]["synthetic"] for r in data["state"]["records"]))
             self.assertEqual(data["state"]["files"], [])
             self.assertIsNone(data["state"]["wikibase"])

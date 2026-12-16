@@ -190,6 +190,22 @@ class ConnectorTests(unittest.TestCase):
         with self.assertRaises(RemoteConflict):
             decode_document("Unrelated page")
 
+    def test_direct_assessment_and_recommendation_links(self):
+        workspace = self.record("audit")["id"]
+        def add(kind, **fields):
+            return self.store.save(kind, workspace, dict(title=kind, description="Test", **fields), "Reviewer")["id"]
+        request = add("request", status="Open")
+        assessment = add("evaluation", request_id=request, criterion_id=self.record("criterion")["id"], result="Uncertain")
+        discussion = add("thread", evaluation_ids=[assessment])
+        action = add("recommendation", evaluation_ids=[assessment], status="Proposed")
+        self.sync.push()
+        links = self.sync.links()
+        for source, field, target in [(assessment, "request_id", request), (discussion, "evaluation_ids", assessment),
+                                      (action, "evaluation_ids", assessment)]:
+            prop = self.sync.manifest["properties"][field]
+            entity = self.wiki.entities[links[source]["qid"]]
+            self.assertEqual(entity["claims"][prop][0]["mainsnak"]["datavalue"]["value"]["id"], links[target]["qid"])
+
     def test_push_creates_graph_and_reuses_every_entity_on_retry(self):
         self.sync.push()
         links = self.sync.links()

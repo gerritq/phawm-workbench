@@ -29,6 +29,7 @@ SCHEMA = json.loads((ROOT / "schema.json").read_text())
 MAX_BODY = 8 * 1024 * 1024
 MAX_FILE = 5 * 1024 * 1024
 LINKS = {
+    "request_id": "request", "evaluation_ids": "evaluation",
     "tool_id": "tool", "observation_id": "observation", "observation_ids": "observation",
     "effect_id": "effect", "effect_ids": "effect", "evidence_ids": "evidence",
     "thread_id": "thread", "thread_ids": "thread", "finding_ids": "finding",
@@ -43,8 +44,8 @@ FIELDS = {
     "metric_type", "threshold", "method", "result", "evidence_ids", "uncertainty", "dissent",
     "finding_ids", "target", "recommendation_id", "resulting_status", "target_id", "resolution",
 }
-FIELDS.update(ATTACHMENT_FIELDS)
-LISTS = {"observation_ids", "thread_ids", "evidence_ids", "finding_ids", "effect_ids"}
+FIELDS.update(ATTACHMENT_FIELDS, LINKS)
+LISTS = {"evaluation_ids", "observation_ids", "thread_ids", "evidence_ids", "finding_ids", "effect_ids"}
 
 
 def now():
@@ -179,8 +180,22 @@ class Store:
         validate_attachment(data)
         if kind == "criterion" and data["metric_type"] not in {"Qualitative", "Quantitative"}:
             raise Invalid("Invalid criterion type")
+        if kind == "evaluation" and data.get("request_id") and not allow_archived:
+            request = self.get(data["request_id"])
+            criterion = self.get(data["criterion_id"])
+            if criterion["data"].get("request_id") not in (None, "", request["id"]):
+                raise Invalid("Choose a criterion from this request or a general criterion")
+            if request["data"]["status"] == "Closed" and not identifier:
+                raise Invalid("This request is closed")
         if kind == "evaluation" and data["result"] not in {"Meets criterion", "Does not meet", "Uncertain"}:
             raise Invalid("Invalid evaluation result")
+        if kind == "request" and data["status"] not in SCHEMA["entities"]["request"]["statuses"]:
+            raise Invalid("Choose Open or Closed")
+        if kind in {"thread", "recommendation"}:
+            sources = ["observation_ids", "evaluation_ids"]
+            sources.append("request_id" if kind == "thread" else "finding_ids")
+            if not any(data.get(field) for field in sources):
+                raise Invalid("Select at least one source for this contribution")
         if kind == "finding":
             observations = set(data["observation_ids"])
             for evidence_id in data["evidence_ids"]:
@@ -263,6 +278,37 @@ class Store:
             return {"format": "phawm-community-local", "schema_version": 1, "exported_at": now(), "schema": SCHEMA,
                     "records": self.records(), "history": history, "files": files, "reports": reports}
 
+    def seed_examples(self):
+        if self.records():
+            return
+        self.seed()
+        example = {r["kind"]: r for r in self.records()}
+        workspace = example["audit"]["id"]
+        actor = "Fictional example"
+
+        def add(kind, title, description, **data):
+            parent = None if kind in {"tool", "audit"} else workspace
+            return self.save(kind, parent, dict(data, title=title, description=description, synthetic=True), actor)["id"]
+
+        request = add("request", "Can reviewers interpret an uncertain result?",
+                      "Review an example and explain what information a contributor would need.", status="Open")
+        for kind in ("criterion", "evaluation", "finding", "recommendation"):
+            record = example[kind]
+            links = {"request_id": request} if kind in ("criterion", "evaluation") else {"evaluation_ids": [example["evaluation"]["id"]]}
+            self.save(kind, workspace, dict(record["data"], **links), actor, record["id"], record["revision"], "edited")
+        add("thread", "What would count as a clear explanation?", "Compare the reasons behind the assessment.",
+            request_id=request, evaluation_ids=[example["evaluation"]["id"]])
+        tool = add("tool", "Label Lens", "A fictional AI assistant suggesting labels for Wikidata items.", version="Demo 1")
+        workspace = add("audit", "Label suggestions", "Explore how suggestions handle ambiguous names.",
+                        tool_id=tool, status="Active", project="Wikidata", language="English")
+        observation = add("observation", "A name could refer to two places", "The suggested label lacks geographic context.")
+        add("evidence", "Example label", "Invented suggestion", observation_id=observation, evidence_type="Note", content="Springfield")
+        request = add("request", "Do suggestions distinguish similar names?", "Review how the tool handles ambiguity.", status="Open")
+        criterion = add("criterion", "Distinguishable labels", "Check the geographic context.", request_id=request,
+                        metric_type="Qualitative", threshold="A reviewer can distinguish both places.")
+        add("evaluation", "Location context missing", "The example supplies no distinguishing detail.",
+            request_id=request, criterion_id=criterion, result="Does not meet")
+
     def seed(self):
         if self.db.execute("SELECT COUNT(*) FROM records").fetchone()[0]:
             return
@@ -270,9 +316,9 @@ class Store:
         def add(kind, data, audit=None):
             return self.save(kind, audit, dict(data, synthetic=True), actor)["id"]
         tool = add("tool", {"title": "ProVe", "description": "Provenance verification for Wikidata claims. Pilot tracks the latest main commit inspected on 1 December 2026; no ProVe execution is performed here.", "version": SCHEMA["sources"]["prove_commit"], "url": SCHEMA["sources"]["prove_repository"]})
-        audit = add("audit", {"title": "ProVe community audit", "description": "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing.", "tool_id": tool, "status": "Active", "project": "Wikidata", "language": "English", "community": "Wikidata contributors", "policies": "Wikidata:Verifiability", "workflow": "Reviewing references"})
+        audit = add("audit", {"title": "ProVe evaluation", "description": "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing.", "tool_id": tool, "status": "Active", "project": "Wikidata", "language": "English", "community": "Wikidata contributors", "policies": "Wikidata:Verifiability", "workflow": "Reviewing references"})
         observation = add("observation", {"title": "A result needs more context before a reviewer can act", "description": "FICTIONAL TEST CASE: Imagine ProVe returning NOT ENOUGH INFO for a reference. A reviewer cannot tell whether the source was inaccessible or the retrieved passage was inconclusive. This example asserts no actual ProVe behaviour or defect.", "project": "Wikidata", "language": "English", "community": "Wikidata contributors", "workflow": "Reviewing references", "affected_groups": "Editors; patrollers", "uncertainty": "No real output has been tested."}, audit)
-        evidence = add("evidence", {"title": "Invented output for the local pilot", "observation_id": observation, "evidence_type": "Tool output", "content": '{"synthetic": true, "result": "NOT ENOUGH INFO", "note": "Invented for interface testing; never returned by a running ProVe instance."}', "source_version": "Fictional output; audit links to inspected source commit"}, audit)
+        evidence = add("evidence", {"title": "Invented output for the local pilot", "observation_id": observation, "evidence_type": "Tool output", "content": '{"synthetic": true, "result": "NOT ENOUGH INFO", "note": "Invented for interface testing; never returned by a running ProVe instance."}', "source_version": "Fictional output; evaluation links to inspected source commit"}, audit)
         effect = add("effect", {"title": "Additional reference checking", "description": "In this hypothetical situation, unclear result context could add checking work.", "observation_id": observation, "occurrence": "Potential", "valence": "Harmful", "likelihood": 0.5, "magnitude": 0.3, "affected_groups": "Wikidata reference reviewers"}, audit)
         thread = add("thread", {"title": "What would a reviewer need to know?", "description": "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case.", "observation_ids": [observation]}, audit)
         add("comment", {"title": "An alternative interpretation", "description": "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this.", "thread_id": thread, "stance": "Alternative interpretation"}, audit)
@@ -308,7 +354,7 @@ def report_html(report):
             cards.append(f"<article><h3 dir='auto'>{esc(r['data']['title'])}</h3><p dir='auto'>{esc(r['data'].get('description', ''))}</p><dl>{''.join(details)}</dl><small>{esc(r['id'])}, revision {r['revision']}; {esc(r['created_by'])} (unverified local attribution)</small></article>")
         if cards:
             sections.append(f"<section><h2>{esc(kind.capitalize())}</h2>{''.join(cards)}</section>")
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/report.css"><title>{esc(audit['data']['title'])} — audit snapshot</title><body><main><img class="report-logo" src="/phawm-logo.png" alt="PHAWM" width="1000" height="231"><p>PHAWM COMMUNITY WORKBENCH · LOCAL PILOT</p><h1>{esc(audit['data']['title'])}</h1><p>Dated snapshot: {esc(report['created_at'])} · Generated by {esc(report['created_by'])} (unverified local participant)</p><aside>This report records participant interpretations. It does not represent a community decision. Fictional records are marked synthetic. Hidden content is omitted; snapshots created before moderation may still contain it.</aside><p>{esc(audit['data'].get('description', ''))}</p>{''.join(sections)}<footer>Snapshot {esc(report['id'])}. Later contributions do not change this report. Use your browser’s Print command to save a PDF.</footer></main></body></html>"""
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/report.css"><title>{esc(audit['data']['title'])} — evaluation snapshot</title><body><main><img class="report-logo" src="/phawm-logo.png" alt="PHAWM" width="1000" height="231"><p>PHAWM AI EVALUATION WORKBENCH · LOCAL PILOT</p><h1>{esc(audit['data']['title'])}</h1><p>Dated snapshot: {esc(report['created_at'])} · Generated by {esc(report['created_by'])} (unverified local participant)</p><aside>This report records participant interpretations. It does not represent a community decision. Fictional records are marked synthetic. Hidden content is omitted; snapshots created before moderation may still contain it.</aside><p>{esc(audit['data'].get('description', ''))}</p>{''.join(sections)}<footer>Snapshot {esc(report['id'])}. Later contributions do not change this report. Use your browser’s Print command to save a PDF.</footer></main></body></html>"""
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -566,7 +612,7 @@ def restore(store, path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=8766)
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
     parser.add_argument("--empty", action="store_true", help="Do not seed the fictional example")
     parser.add_argument("--restore", type=Path, help="Restore a JSON backup into an empty data directory")
@@ -575,11 +621,11 @@ def main():
     if args.restore:
         restore(store, args.restore)
     elif not args.empty:
-        store.seed()
+        store.seed_examples()
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     server.store = store
     server.wikibase = WikibaseSync(store, SCHEMA)
-    print(f"Community Workbench: http://127.0.0.1:{server.server_port}", flush=True)
+    print(f"AI Evaluation Workbench v2: http://127.0.0.1:{server.server_port}", flush=True)
     print(f"Local pilot data: {store.directory.resolve()}. Press Ctrl+C to stop.", flush=True)
     server.wikibase.restore_connection()
     try:

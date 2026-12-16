@@ -1,10 +1,16 @@
-# PHAWM Community Workbench — local pilot
+# PHAWM AI Evaluation Workbench · V2
 
-A runnable English-language pilot for Wikidata contributors auditing ProVe. Python's standard library serves the application and stores records in SQLite. No package installation, database service, cloud account or ProVe model installation is required.
+A runnable English-language pilot for Wikidata contributors evaluating AI tools. Python's standard library serves the application and stores records in SQLite. No package installation, database service, cloud account or ProVe model installation is required.
 
 See [Core objectives and remaining work](README_CORE_GAPS.md) for the specification review, requirement coverage, pilot scope, and the shared-file upload blocker.
 
 The interface and reports use PHAWM's official logo and violet, lilac, and cyan palette. See [Branding](docs/BRANDING.md) for the source assets and colour references.
+
+## December 16 feedback
+
+See [Elena’s notes](docs/PHAWM_Workbench_Feedback%20Elena%20December%2016.docx). In the selected tool workspace, open Evaluations → Requests, then define a criterion and contribute a human assessment. Effects and evidence are optional. A request can receive multiple assessments. Discussions and recommendations can cite assessments directly. The activity tab includes all work in the selected workspace. Requests are recorded locally without notifications.
+
+V2 has its own data directory and Wikibase registry. Keep V1 and V2 databases separate. The underlying audit identifier is retained for data compatibility. Only the local application supports writes. The public demo uses generated examples, so individual example links may change on rebuild.
 
 ## Repository contents
 
@@ -20,7 +26,7 @@ Use Python 3.9 or newer:
 python3 server.py
 ```
 
-Then open <http://127.0.0.1:8765>. On this Mac you can also double-click `start.command`. Keep its terminal open; Ctrl+C stops the server. Restarting retains saved records. If the port is already in use, use `python3 server.py --port 8766` and open the printed address.
+Then open <http://127.0.0.1:8766>. On this Mac you can also double-click `start.command`. Keep its terminal open; Ctrl+C stops the server. Restarting retains saved records. If the port is already in use, use `python3 server.py --port 8766` and open the printed address.
 
 The Wikibase connector verifies HTTPS certificates. On macOS, if Python has no configured certificate bundle or directory, it uses the system bundle at `/etc/ssl/cert.pem`. Certificate and hostname checks remain enabled. If that bundle is unavailable, complete the Python installation using its `Install Certificates.command`, then restart the workbench. A connection error before login is separate from a Keychain save error.
 
@@ -30,7 +36,7 @@ Click **Choose participant**, enter `Admin1` or another local name, and select *
 
 ## Browse-only colleague demo
 
-A separate static demo can be hosted on GitHub Pages. It contains a fresh fictional case and a prebuilt report. Visitors can browse, search, follow links, and inspect history; they cannot sign in, edit, upload, moderate, connect to Wikibase, or publish. The demo has no Python API server and never reads the live `data/` directory or macOS Keychain.
+A separate static demo can be hosted on GitHub Pages. It contains two fictional examples with separate reports. Visitors can browse, search, follow links, and inspect history; they cannot sign in, edit, upload, moderate, connect to Wikibase, or publish. The demo has no Python API server and never reads the live `data/` directory or macOS Keychain.
 
 Build and check it locally:
 
@@ -39,7 +45,7 @@ python3 scripts/build_preview.py
 python3 -m http.server 8877 --bind 127.0.0.1 --directory preview
 ```
 
-Open <http://127.0.0.1:8877>. The generated `preview/` folder is ignored by Git on the source branch. Publish only its contents to a `gh-pages` branch, then select that branch and `/ (root)` in the repository's **Settings → Pages**. The published demo is public and contains fictional examples only. It is separate from the local pilot and does not display later local edits automatically. Relative asset paths support the GitHub Pages project URL.
+Open <http://127.0.0.1:8877>. The generated `preview/` folder is ignored by Git on the source branch. Publish only its contents under `v2/` on the `gh-pages` branch, then select that branch and `/ (root)` in the repository's **Settings → Pages**. The published demo is public and contains fictional examples only. It is separate from the local pilot and does not display later local edits automatically. Relative asset paths support the GitHub Pages project URL.
 
 Preview-specific checks:
 
@@ -50,7 +56,7 @@ node tests/test_preview.js
 
 ## The initial example
 
-The first run adds one **fictional case** and its linked evidence, effect, discussion/comment, criterion/evaluation, finding, recommendation and response. Every seeded record is marked synthetic. Nothing in that case is an assertion about real ProVe performance or a statement by an actual developer. New contributions are real local pilot records unless you check the fictional/test checkbox.
+The first run adds two **fictional examples** (ProVe and Label Lens) and its linked evidence, effect, discussion/comment, criterion/evaluation, finding, recommendation and response. Every seeded record is marked synthetic. Nothing in that case is an assertion about real ProVe performance or a statement by an actual developer. New contributions are real local pilot records unless you check the fictional/test checkbox.
 
 The ProVe tool record pins the latest `main` commit verified on 1 December 2026:
 
@@ -119,9 +125,9 @@ The sandbox account is verified by MediaWiki. **Original local participant label
 
 ## Remote schema, conflict handling and limits
 
-`wikibase.py` declares the actual Property datatypes. `GET /api/wikibase/plan` exposes the reviewable definitions and local contribution list. The remote registry is `PHAWM/CommunityWorkbench/schema`; it stores Property IDs, type Item IDs and stable local-ID-to-QID mappings. Local receipts track both wiki-page and Item revisions.
+`wikibase.py` declares the actual Property datatypes. `GET /api/wikibase/plan` exposes the reviewable definitions and local contribution list. The remote registry is `PHAWM/CommunityWorkbenchV2/schema`; it stores Property IDs, type Item IDs and stable local-ID-to-QID mappings. Local receipts track both wiki-page and Item revisions.
 
-Each Tool, Audit, Observation, Evidence, Effect, Discussion, Comment, Criterion, Evaluation, Finding, Recommendation and Response is an Item. Links use Item-valued Properties; likelihood/magnitude use dimensionless quantities; creation dates use day-precision Wikibase time values. Short contextual values are queryable strings. Full content, long contextual text and original local revisions, including exact creation timestamps, are preserved losslessly in an escaped JSON document on `PHAWM/CommunityWorkbench/records/<stable-id>`. The wiki's page history preserves subsequent sync revisions, while the document preserves original local revision timestamps and labels.
+Each Tool, Audit, Observation, Evidence, Effect, Discussion, Comment, Criterion, Evaluation, Finding, Recommendation and Response is an Item. Links use Item-valued Properties; likelihood/magnitude use dimensionless quantities; creation dates use day-precision Wikibase time values. Short contextual values are queryable strings. Full content, long contextual text and original local revisions, including exact creation timestamps, are preserved losslessly in an escaped JSON document on `PHAWM/CommunityWorkbenchV2/records/<stable-id>`. The wiki's page history preserves subsequent sync revisions, while the document preserves original local revision timestamps and labels.
 
 Sync uses base-revision checks, records remote IDs before continuing and reuses the remote registry on restart. It never clears unrelated claims. If a remote structured claim or label disagrees with its full-text document, or both local and remote content changed, sync stops for review. There is no force-overwrite button. Export a JSON backup and inspect the Item/page history before resolving a conflict. Native Item changes are deliberately not guessed back into the local schema.
 

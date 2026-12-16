@@ -842,3 +842,28 @@ h1 {
 .two-col {
   display:block}
 }
+
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:16px 0 24px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border)
+}
+.tabs a {
+  padding:8px 12px;
+  border-radius:6px;
+  font-size:.9rem;
+  font-weight:600;
+  color:var(--primary);
+  text-decoration:none
+}
+.tabs a:hover {background:#f1e7fb}
+.tabs a[aria-current] {background:var(--primary);color:white}
+.journeys {margin-bottom:24px}
+.journeys .setting {border-top:4px solid var(--brand-lilac)}
+.journeys .setting + .setting {border-top-color:var(--brand-cyan)}
+.journeys h2 {margin-top:10px}
+.journeys .record-links {margin-top:18px}
+.audit-select {max-width:100%}

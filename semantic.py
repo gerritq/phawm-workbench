@@ -9,7 +9,7 @@ import re
 import uuid
 from urllib.parse import quote
 
-NS = "https://gerritq.github.io/phawm-workbench/ontology.ttl#"
+NS = "https://gerritq.github.io/phawm-workbench/v2/ontology.ttl#"
 RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 OWL = "http://www.w3.org/2002/07/owl#"
@@ -17,11 +17,13 @@ XSD = "http://www.w3.org/2001/XMLSchema#"
 DCT = "http://purl.org/dc/terms/"
 PROV = "http://www.w3.org/ns/prov#"
 CLASSES = {
+    "request": "EvaluationRequest",
     "tool": "Tool", "audit": "Audit", "observation": "Observation", "evidence": "Evidence",
     "effect": "Effect", "thread": "Discussion", "comment": "Comment", "criterion": "Criterion",
     "evaluation": "Evaluation", "finding": "Finding", "recommendation": "Recommendation", "response": "Response",
 }
 RELATIONS = {
+    "request_id": ("forRequest", "EvaluationRequest"), "evaluation_ids": ("hasEvaluation", "Evaluation"),
     "tool_id": ("auditsTool", "Tool"), "observation_id": ("hasObservation", "Observation"),
     "observation_ids": ("hasObservation", "Observation"), "effect_id": ("hasEffect", "Effect"),
     "effect_ids": ("hasEffect", "Effect"), "evidence_ids": ("hasEvidence", "Evidence"),
