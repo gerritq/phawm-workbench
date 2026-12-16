@@ -1,6 +1,7 @@
 """Build a static, browse-only demo from a fresh fictional example, never live data."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -50,6 +51,8 @@ def build(output):
                           "Browse-only demonstration of community AI evaluation, using fictional records.")
     index = index.replace("<title>PHAWM · AI Evaluation Workbench</title>",
                           "<title>PHAWM · Read-only demo</title>")
+    version = hashlib.sha256((output / "app.js").read_bytes()).hexdigest()[:12]
+    index = index.replace('src="./app.js"', f'src="./app.js?v={version}"')
     (output / "index.html").write_text(index)
     payload = {"state": {"records": records, "reports": [], "files": [], "schema": SCHEMA, "wikibase": None},
                "history": exported["history"]}

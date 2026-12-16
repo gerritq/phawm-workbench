@@ -43,7 +43,7 @@ class PreviewTests(unittest.TestCase):
             index = (output / "index.html").read_text()
             self.assertNotIn('href="/', index)
             self.assertNotIn('src="/', index)
-            self.assertLess(index.index('src="./preview.js"'), index.index('src="./app.js"'))
+            self.assertLess(index.index('src="./preview.js"'), index.index('src="./app.js?v='))
             self.assertIn('href="./report.css"', (output / "report.html").read_text())
             self.assertIn("urn:phawm:record:", (output / "audit.ttl").read_text())
             self.assertIsInstance(json.loads((output / "audit.jsonld").read_text()), list)
