@@ -1,0 +1,769 @@
+{
+  "state": {
+    "records": [
+      {
+        "id": "tool-fe37db225a2a",
+        "kind": "tool",
+        "audit_id": null,
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.472961+00:00",
+        "updated_at": "2026-12-03T13:57:16.472961+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "ProVe",
+          "description": "Provenance verification for Wikidata claims. Pilot tracks the latest main commit inspected on 1 December 2026; no ProVe execution is performed here.",
+          "version": "a22ce2e382fdf9420edff5cb95696544a3075ca3",
+          "url": "https://github.com/King-s-Knowledge-Graph-Lab/ProVe",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "audit-2d4af449349d",
+        "kind": "audit",
+        "audit_id": null,
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473487+00:00",
+        "updated_at": "2026-12-03T13:57:16.473487+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "ProVe community audit",
+          "description": "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing.",
+          "tool_id": "tool-fe37db225a2a",
+          "status": "Active",
+          "project": "Wikidata",
+          "language": "English",
+          "community": "Wikidata contributors",
+          "policies": "Wikidata:Verifiability",
+          "workflow": "Reviewing references",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "observation-0fe194e90f8b",
+        "kind": "observation",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473645+00:00",
+        "updated_at": "2026-12-03T13:57:16.473645+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "A result needs more context before a reviewer can act",
+          "description": "FICTIONAL TEST CASE: Imagine ProVe returning NOT ENOUGH INFO for a reference. A reviewer cannot tell whether the source was inaccessible or the retrieved passage was inconclusive. This example asserts no actual ProVe behaviour or defect.",
+          "project": "Wikidata",
+          "language": "English",
+          "community": "Wikidata contributors",
+          "workflow": "Reviewing references",
+          "affected_groups": "Editors; patrollers",
+          "uncertainty": "No real output has been tested.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "evidence-b07da3793083",
+        "kind": "evidence",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473822+00:00",
+        "updated_at": "2026-12-03T13:57:16.473822+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Invented output for the local pilot",
+          "observation_id": "observation-0fe194e90f8b",
+          "evidence_type": "Tool output",
+          "content": "{\"synthetic\": true, \"result\": \"NOT ENOUGH INFO\", \"note\": \"Invented for interface testing; never returned by a running ProVe instance.\"}",
+          "source_version": "Fictional output; audit links to inspected source commit",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "effect-d7d7f5c0a1d1",
+        "kind": "effect",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473970+00:00",
+        "updated_at": "2026-12-03T13:57:16.473970+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Additional reference checking",
+          "description": "In this hypothetical situation, unclear result context could add checking work.",
+          "observation_id": "observation-0fe194e90f8b",
+          "occurrence": "Potential",
+          "valence": "Harmful",
+          "likelihood": 0.5,
+          "magnitude": 0.3,
+          "affected_groups": "Wikidata reference reviewers",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "thread-bf2b0b3523f6",
+        "kind": "thread",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474191+00:00",
+        "updated_at": "2026-12-03T13:57:16.474191+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "What would a reviewer need to know?",
+          "description": "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case.",
+          "observation_ids": [
+            "observation-0fe194e90f8b"
+          ],
+          "synthetic": true
+        }
+      },
+      {
+        "id": "comment-215abed8586c",
+        "kind": "comment",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474327+00:00",
+        "updated_at": "2026-12-03T13:57:16.474327+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "An alternative interpretation",
+          "description": "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this.",
+          "thread_id": "thread-bf2b0b3523f6",
+          "stance": "Alternative interpretation",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "criterion-3bc42fd7ce9f",
+        "kind": "criterion",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474450+00:00",
+        "updated_at": "2026-12-03T13:57:16.474450+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Reviewers can explain an inconclusive result",
+          "description": "Ask a reviewer to explain what the result means and what they would check next.",
+          "metric_type": "Qualitative",
+          "threshold": "Reviewer can distinguish missing evidence from a contradicted claim.",
+          "method": "Human review of a result with its source context",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "evaluation-5fee96974648",
+        "kind": "evaluation",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474599+00:00",
+        "updated_at": "2026-12-03T13:57:16.474599+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Needs a real example",
+          "description": "A fictional output cannot establish whether this criterion is met in ProVe.",
+          "effect_id": "effect-d7d7f5c0a1d1",
+          "criterion_id": "criterion-3bc42fd7ce9f",
+          "result": "Uncertain",
+          "evidence_ids": [
+            "evidence-b07da3793083"
+          ],
+          "synthetic": true
+        }
+      },
+      {
+        "id": "finding-97f2ee6bdfa0",
+        "kind": "finding",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474833+00:00",
+        "updated_at": "2026-12-03T13:57:16.474833+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Context is a question to investigate",
+          "description": "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance.",
+          "observation_ids": [
+            "observation-0fe194e90f8b"
+          ],
+          "evidence_ids": [
+            "evidence-b07da3793083"
+          ],
+          "thread_ids": [
+            "thread-bf2b0b3523f6"
+          ],
+          "uncertainty": "Entirely synthetic; requires real participant evidence.",
+          "dissent": "NOT ENOUGH INFO may already communicate the appropriate limitation.",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "recommendation-2a53e28f92c4",
+        "kind": "recommendation",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 2,
+        "created_at": "2026-12-03T13:57:16.474962+00:00",
+        "updated_at": "2026-12-03T13:57:16.475186+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Review one real result with contributors",
+          "description": "Use a real reference and output to investigate this question before proposing a product change.",
+          "finding_ids": [
+            "finding-97f2ee6bdfa0"
+          ],
+          "status": "Under consideration",
+          "target": "Pilot facilitators",
+          "synthetic": true
+        }
+      },
+      {
+        "id": "response-9ff134ddafc6",
+        "kind": "response",
+        "audit_id": "audit-2d4af449349d",
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.475124+00:00",
+        "updated_at": "2026-12-03T13:57:16.475124+00:00",
+        "created_by": "Fictional example",
+        "data": {
+          "title": "Example facilitator response",
+          "description": "FICTIONAL: We will collect a real example during the pilot. This is not a statement from a developer or project team.",
+          "recommendation_id": "recommendation-2a53e28f92c4",
+          "resulting_status": "Under consideration",
+          "synthetic": true
+        }
+      }
+    ],
+    "reports": [],
+    "files": [],
+    "schema": {
+      "version": 1,
+      "title": "PHAWM Community Workbench local pilot",
+      "wikibase_url": "https://phawm-sandbox.wikibase.cloud",
+      "wikibase_username": "Admin1",
+      "sources": {
+        "prove_repository": "https://github.com/King-s-Knowledge-Graph-Lab/ProVe",
+        "prove_commit": "a22ce2e382fdf9420edff5cb95696544a3075ca3",
+        "phawm_repository": "https://github.com/PHAWM/workbench-platform",
+        "phawm_commit": "f5c8c223326456c716efb797737c82e78375b9c6",
+        "checked_on": "2026-12-01"
+      },
+      "entities": {
+        "tool": {
+          "phawm": "Application",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "version"
+          ]
+        },
+        "audit": {
+          "phawm": "Audit",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "tool_id",
+            "status"
+          ],
+          "statuses": [
+            "Active",
+            "Dormant",
+            "Archived"
+          ]
+        },
+        "observation": {
+          "phawm": "Community extension",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description"
+          ]
+        },
+        "effect": {
+          "phawm": "Events",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "observation_id",
+            "occurrence",
+            "valence",
+            "likelihood",
+            "magnitude"
+          ]
+        },
+        "evidence": {
+          "phawm": "Event data (conceptual mapping)",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "observation_id",
+            "evidence_type"
+          ]
+        },
+        "thread": {
+          "phawm": "Community extension",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "observation_ids"
+          ]
+        },
+        "comment": {
+          "phawm": "Community extension",
+          "wikibase": "Item or versioned page; unresolved",
+          "required": [
+            "title",
+            "description",
+            "thread_id"
+          ]
+        },
+        "criterion": {
+          "phawm": "Metrics",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "metric_type",
+            "threshold"
+          ]
+        },
+        "evaluation": {
+          "phawm": "Metric/Event mapping and result",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "effect_id",
+            "criterion_id",
+            "result"
+          ]
+        },
+        "finding": {
+          "phawm": "Community extension",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "observation_ids",
+            "evidence_ids"
+          ]
+        },
+        "recommendation": {
+          "phawm": "Community action extension; not a Pass/Fail outcome",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "finding_ids",
+            "status"
+          ],
+          "statuses": [
+            "Proposed",
+            "Under consideration",
+            "Accepted",
+            "Partially accepted",
+            "Rejected",
+            "In progress",
+            "Implemented",
+            "Superseded"
+          ]
+        },
+        "response": {
+          "phawm": "Community response extension; conceptual Audit outcome mapping",
+          "wikibase": "Item",
+          "required": [
+            "title",
+            "description",
+            "recommendation_id",
+            "resulting_status"
+          ]
+        },
+        "flag": {
+          "phawm": "Local moderation extension",
+          "wikibase": "Unresolved",
+          "required": [
+            "title",
+            "description",
+            "target_id",
+            "status"
+          ]
+        }
+      },
+      "effect_values": {
+        "occurrence": {
+          "values": [
+            "Actual",
+            "Potential"
+          ],
+          "phawm": "Explicit extension; no separate field in inspected Events model"
+        },
+        "valence": {
+          "values": [
+            "Helpful",
+            "Harmful"
+          ],
+          "phawm": "valence",
+          "numeric_mapping": {
+            "Helpful": 1,
+            "Harmful": -1
+          }
+        },
+        "likelihood": {
+          "min": 0,
+          "max": 1,
+          "phawm": "likelihood",
+          "note": "Pilot scale: 0 impossible, 1 certain; never inferred automatically"
+        },
+        "magnitude": {
+          "min": 0,
+          "max": 1,
+          "phawm": "magnitude",
+          "note": "Provisional pilot scale: 0 no impact, 1 very large impact; confirm with PHAWM before exchange"
+        }
+      },
+      "decisions": [
+        "Observations can initially have zero effects, preserving neutral and uncertain reports.",
+        "Likelihood and magnitude are participant assessments on provisional 0–1 scales; no combined score or automated interpretation.",
+        "Recommendations are proposed actions, separate from PHAWM Pass/Fail evaluation outcomes.",
+        "SQLite is the local cache and pending-change store. Contribution Items, structured links and versioned full text/history can sync to the Wikibase sandbox after connection and publishing.",
+        "Wikibase revisions use a verified sandbox app account. Original local contributor labels remain unverified; Wikimedia single sign-on is not implemented.",
+        "PNG/JPG/PDF uploads are implemented for upload-enabled hosts. This sandbox disables uploads at site level; a separate shared file host is required. Reports and moderation flags remain local. Current TXT/CSV/JSON attachments must be pasted as text or linked through public URLs before publication.",
+        "Participant labels are unverified local names. This pilot is for trusted users on one computer.",
+        "English interface; content stores Unicode and uses automatic text direction. Translation support is a future step."
+      ]
+    },
+    "wikibase": null
+  },
+  "history": [
+    {
+      "sequence": 1,
+      "record_id": "tool-fe37db225a2a",
+      "at": "2026-12-03T13:57:16.472961+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "tool-fe37db225a2a",
+        "kind": "tool",
+        "audit_id": null,
+        "data": {
+          "title": "ProVe",
+          "description": "Provenance verification for Wikidata claims. Pilot tracks the latest main commit inspected on 1 December 2026; no ProVe execution is performed here.",
+          "version": "a22ce2e382fdf9420edff5cb95696544a3075ca3",
+          "url": "https://github.com/King-s-Knowledge-Graph-Lab/ProVe",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.472961+00:00",
+        "updated_at": "2026-12-03T13:57:16.472961+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 2,
+      "record_id": "audit-2d4af449349d",
+      "at": "2026-12-03T13:57:16.473487+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "audit-2d4af449349d",
+        "kind": "audit",
+        "audit_id": null,
+        "data": {
+          "title": "ProVe community audit",
+          "description": "An open space for Wikidata users to document experiences, interpret evidence and suggest improvements. Starts with one fictional case for testing.",
+          "tool_id": "tool-fe37db225a2a",
+          "status": "Active",
+          "project": "Wikidata",
+          "language": "English",
+          "community": "Wikidata contributors",
+          "policies": "Wikidata:Verifiability",
+          "workflow": "Reviewing references",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473487+00:00",
+        "updated_at": "2026-12-03T13:57:16.473487+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 3,
+      "record_id": "observation-0fe194e90f8b",
+      "at": "2026-12-03T13:57:16.473645+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "observation-0fe194e90f8b",
+        "kind": "observation",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "A result needs more context before a reviewer can act",
+          "description": "FICTIONAL TEST CASE: Imagine ProVe returning NOT ENOUGH INFO for a reference. A reviewer cannot tell whether the source was inaccessible or the retrieved passage was inconclusive. This example asserts no actual ProVe behaviour or defect.",
+          "project": "Wikidata",
+          "language": "English",
+          "community": "Wikidata contributors",
+          "workflow": "Reviewing references",
+          "affected_groups": "Editors; patrollers",
+          "uncertainty": "No real output has been tested.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473645+00:00",
+        "updated_at": "2026-12-03T13:57:16.473645+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 4,
+      "record_id": "evidence-b07da3793083",
+      "at": "2026-12-03T13:57:16.473822+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "evidence-b07da3793083",
+        "kind": "evidence",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Invented output for the local pilot",
+          "observation_id": "observation-0fe194e90f8b",
+          "evidence_type": "Tool output",
+          "content": "{\"synthetic\": true, \"result\": \"NOT ENOUGH INFO\", \"note\": \"Invented for interface testing; never returned by a running ProVe instance.\"}",
+          "source_version": "Fictional output; audit links to inspected source commit",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473822+00:00",
+        "updated_at": "2026-12-03T13:57:16.473822+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 5,
+      "record_id": "effect-d7d7f5c0a1d1",
+      "at": "2026-12-03T13:57:16.473970+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "effect-d7d7f5c0a1d1",
+        "kind": "effect",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Additional reference checking",
+          "description": "In this hypothetical situation, unclear result context could add checking work.",
+          "observation_id": "observation-0fe194e90f8b",
+          "occurrence": "Potential",
+          "valence": "Harmful",
+          "likelihood": 0.5,
+          "magnitude": 0.3,
+          "affected_groups": "Wikidata reference reviewers",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.473970+00:00",
+        "updated_at": "2026-12-03T13:57:16.473970+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 6,
+      "record_id": "thread-bf2b0b3523f6",
+      "at": "2026-12-03T13:57:16.474191+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "thread-bf2b0b3523f6",
+        "kind": "thread",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "What would a reviewer need to know?",
+          "description": "Discuss alternative explanations, useful context and evidence needed to investigate the fictional case.",
+          "observation_ids": [
+            "observation-0fe194e90f8b"
+          ],
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474191+00:00",
+        "updated_at": "2026-12-03T13:57:16.474191+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 7,
+      "record_id": "comment-215abed8586c",
+      "at": "2026-12-03T13:57:16.474327+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "comment-215abed8586c",
+        "kind": "comment",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "An alternative interpretation",
+          "description": "An inconclusive result could be appropriate. We would need the original reference, selected passage and processing details before judging this.",
+          "thread_id": "thread-bf2b0b3523f6",
+          "stance": "Alternative interpretation",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474327+00:00",
+        "updated_at": "2026-12-03T13:57:16.474327+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 8,
+      "record_id": "criterion-3bc42fd7ce9f",
+      "at": "2026-12-03T13:57:16.474450+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "criterion-3bc42fd7ce9f",
+        "kind": "criterion",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Reviewers can explain an inconclusive result",
+          "description": "Ask a reviewer to explain what the result means and what they would check next.",
+          "metric_type": "Qualitative",
+          "threshold": "Reviewer can distinguish missing evidence from a contradicted claim.",
+          "method": "Human review of a result with its source context",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474450+00:00",
+        "updated_at": "2026-12-03T13:57:16.474450+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 9,
+      "record_id": "evaluation-5fee96974648",
+      "at": "2026-12-03T13:57:16.474599+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "evaluation-5fee96974648",
+        "kind": "evaluation",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Needs a real example",
+          "description": "A fictional output cannot establish whether this criterion is met in ProVe.",
+          "effect_id": "effect-d7d7f5c0a1d1",
+          "criterion_id": "criterion-3bc42fd7ce9f",
+          "result": "Uncertain",
+          "evidence_ids": [
+            "evidence-b07da3793083"
+          ],
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474599+00:00",
+        "updated_at": "2026-12-03T13:57:16.474599+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 10,
+      "record_id": "finding-97f2ee6bdfa0",
+      "at": "2026-12-03T13:57:16.474833+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "finding-97f2ee6bdfa0",
+        "kind": "finding",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Context is a question to investigate",
+          "description": "The fictional case suggests a useful pilot question about how people interpret inconclusive results. It is not a finding about actual ProVe performance.",
+          "observation_ids": [
+            "observation-0fe194e90f8b"
+          ],
+          "evidence_ids": [
+            "evidence-b07da3793083"
+          ],
+          "thread_ids": [
+            "thread-bf2b0b3523f6"
+          ],
+          "uncertainty": "Entirely synthetic; requires real participant evidence.",
+          "dissent": "NOT ENOUGH INFO may already communicate the appropriate limitation.",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474833+00:00",
+        "updated_at": "2026-12-03T13:57:16.474833+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 11,
+      "record_id": "recommendation-2a53e28f92c4",
+      "at": "2026-12-03T13:57:16.474962+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "recommendation-2a53e28f92c4",
+        "kind": "recommendation",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Review one real result with contributors",
+          "description": "Use a real reference and output to investigate this question before proposing a product change.",
+          "finding_ids": [
+            "finding-97f2ee6bdfa0"
+          ],
+          "status": "Proposed",
+          "target": "Pilot facilitators",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.474962+00:00",
+        "updated_at": "2026-12-03T13:57:16.474962+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 12,
+      "record_id": "response-9ff134ddafc6",
+      "at": "2026-12-03T13:57:16.475124+00:00",
+      "actor": "Fictional example",
+      "action": "created",
+      "snapshot": {
+        "id": "response-9ff134ddafc6",
+        "kind": "response",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Example facilitator response",
+          "description": "FICTIONAL: We will collect a real example during the pilot. This is not a statement from a developer or project team.",
+          "recommendation_id": "recommendation-2a53e28f92c4",
+          "resulting_status": "Under consideration",
+          "synthetic": true
+        },
+        "revision": 1,
+        "created_at": "2026-12-03T13:57:16.475124+00:00",
+        "updated_at": "2026-12-03T13:57:16.475124+00:00",
+        "created_by": "Fictional example"
+      }
+    },
+    {
+      "sequence": 13,
+      "record_id": "recommendation-2a53e28f92c4",
+      "at": "2026-12-03T13:57:16.475186+00:00",
+      "actor": "Fictional example",
+      "action": "status changed by response",
+      "snapshot": {
+        "id": "recommendation-2a53e28f92c4",
+        "kind": "recommendation",
+        "audit_id": "audit-2d4af449349d",
+        "data": {
+          "title": "Review one real result with contributors",
+          "description": "Use a real reference and output to investigate this question before proposing a product change.",
+          "finding_ids": [
+            "finding-97f2ee6bdfa0"
+          ],
+          "status": "Under consideration",
+          "target": "Pilot facilitators",
+          "synthetic": true
+        },
+        "revision": 2,
+        "created_at": "2026-12-03T13:57:16.474962+00:00",
+        "updated_at": "2026-12-03T13:57:16.475186+00:00",
+        "created_by": "Fictional example"
+      }
+    }
+  ]
+}

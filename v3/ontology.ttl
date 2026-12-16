@@ -1,0 +1,244 @@
+# PHAWM Community Workbench RDF; current visible records, unverified identities.
+<https://gerritq.github.io/phawm-workbench/ontology.ttl> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl> <http://www.w3.org/2002/07/owl#versionInfo> "0.1.0"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl> <http://purl.org/dc/terms/title> "PHAWM Community Workbench audit ontology"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl> <http://www.w3.org/2000/01/rdf-schema#comment> "Pilot vocabulary for audit records, auditing activities and unverified auditor labels. This is a community extension, not an approved upstream PHAWM ontology."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> <http://www.w3.org/2000/01/rdf-schema#label> "Record"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> <http://www.w3.org/2000/01/rdf-schema#comment> "An identifiable current audit record."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditing> <http://www.w3.org/2000/01/rdf-schema#label> "Auditing"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditing> <http://www.w3.org/2000/01/rdf-schema#comment> "The ongoing activity of conducting a community audit."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditing> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditor> <http://www.w3.org/2000/01/rdf-schema#label> "Auditor"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditor> <http://www.w3.org/2000/01/rdf-schema#comment> "An audit-scoped contributor label; not a verified person or Wikimedia identity."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditor> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Attachment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Attachment> <http://www.w3.org/2000/01/rdf-schema#label> "Attachment"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Attachment> <http://www.w3.org/2000/01/rdf-schema#comment> "File metadata, without embedded file bytes."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Attachment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Tool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Tool> <http://www.w3.org/2000/01/rdf-schema#label> "Tool"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Tool> <http://www.w3.org/2000/01/rdf-schema#comment> "A tool record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Tool> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> <http://www.w3.org/2000/01/rdf-schema#label> "Audit"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> <http://www.w3.org/2000/01/rdf-schema#comment> "A audit record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Observation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Observation> <http://www.w3.org/2000/01/rdf-schema#label> "Observation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Observation> <http://www.w3.org/2000/01/rdf-schema#comment> "A observation record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Observation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evidence> <http://www.w3.org/2000/01/rdf-schema#label> "Evidence"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evidence> <http://www.w3.org/2000/01/rdf-schema#comment> "A evidence record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evidence> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Effect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Effect> <http://www.w3.org/2000/01/rdf-schema#label> "Effect"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Effect> <http://www.w3.org/2000/01/rdf-schema#comment> "A effect record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Effect> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Discussion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Discussion> <http://www.w3.org/2000/01/rdf-schema#label> "Discussion"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Discussion> <http://www.w3.org/2000/01/rdf-schema#comment> "A discussion record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Discussion> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Comment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Comment> <http://www.w3.org/2000/01/rdf-schema#label> "Comment"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Comment> <http://www.w3.org/2000/01/rdf-schema#comment> "A comment record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Comment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Criterion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Criterion> <http://www.w3.org/2000/01/rdf-schema#label> "Criterion"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Criterion> <http://www.w3.org/2000/01/rdf-schema#comment> "A criterion record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Criterion> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evaluation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evaluation> <http://www.w3.org/2000/01/rdf-schema#label> "Evaluation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evaluation> <http://www.w3.org/2000/01/rdf-schema#comment> "A evaluation record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Evaluation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Finding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Finding> <http://www.w3.org/2000/01/rdf-schema#label> "Finding"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Finding> <http://www.w3.org/2000/01/rdf-schema#comment> "A finding record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Finding> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Recommendation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Recommendation> <http://www.w3.org/2000/01/rdf-schema#label> "Recommendation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Recommendation> <http://www.w3.org/2000/01/rdf-schema#comment> "A recommendation record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Recommendation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Response> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Response> <http://www.w3.org/2000/01/rdf-schema#label> "Response"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Response> <http://www.w3.org/2000/01/rdf-schema#comment> "A response record in the community audit workflow."^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Response> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Collection> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#affected_groups> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#affected_groups> <http://www.w3.org/2000/01/rdf-schema#label> "affected groups"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#affected_groups> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_created_at> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_created_at> <http://www.w3.org/2000/01/rdf-schema#label> "attachment created at"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_created_at> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_creator> <http://www.w3.org/2000/01/rdf-schema#label> "attachment creator"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_creator> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_mime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_mime> <http://www.w3.org/2000/01/rdf-schema#label> "attachment mime"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_mime> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_name> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_name> <http://www.w3.org/2000/01/rdf-schema#label> "attachment name"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_name> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_note> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_note> <http://www.w3.org/2000/01/rdf-schema#label> "attachment note"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_note> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_page> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_page> <http://www.w3.org/2000/01/rdf-schema#label> "attachment page"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_page> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyURI> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_sha256> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_sha256> <http://www.w3.org/2000/01/rdf-schema#label> "attachment sha256"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_sha256> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_size> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_size> <http://www.w3.org/2000/01/rdf-schema#label> "attachment size"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_size> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_url> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_url> <http://www.w3.org/2000/01/rdf-schema#label> "attachment url"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#attachment_url> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyURI> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#auditsTool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#auditsTool> <http://www.w3.org/2000/01/rdf-schema#label> "audits Tool"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#auditsTool> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Tool> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#byteSize> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#byteSize> <http://www.w3.org/2000/01/rdf-schema#label> "byte Size"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#byteSize> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#captured_at> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#captured_at> <http://www.w3.org/2000/01/rdf-schema#label> "captured at"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#captured_at> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#claim_id> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#claim_id> <http://www.w3.org/2000/01/rdf-schema#label> "claim id"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#claim_id> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#community> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#community> <http://www.w3.org/2000/01/rdf-schema#label> "community"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#community> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#content> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#content> <http://www.w3.org/2000/01/rdf-schema#label> "content"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#content> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#dissent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#dissent> <http://www.w3.org/2000/01/rdf-schema#label> "dissent"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#dissent> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#evidence_type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#evidence_type> <http://www.w3.org/2000/01/rdf-schema#label> "evidence type"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#evidence_type> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#filename> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#filename> <http://www.w3.org/2000/01/rdf-schema#label> "filename"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#filename> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasAttachment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasAttachment> <http://www.w3.org/2000/01/rdf-schema#label> "has Attachment"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasAttachment> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Attachment> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasCriterion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasCriterion> <http://www.w3.org/2000/01/rdf-schema#label> "has Criterion"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasCriterion> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Criterion> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasDiscussion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasDiscussion> <http://www.w3.org/2000/01/rdf-schema#label> "has Discussion"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasDiscussion> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Discussion> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEffect> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEffect> <http://www.w3.org/2000/01/rdf-schema#label> "has Effect"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEffect> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Effect> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEvidence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEvidence> <http://www.w3.org/2000/01/rdf-schema#label> "has Evidence"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasEvidence> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Evidence> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasFinding> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasFinding> <http://www.w3.org/2000/01/rdf-schema#label> "has Finding"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasFinding> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Finding> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <http://www.w3.org/2000/01/rdf-schema#label> "has Observation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasObservation> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Observation> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecommendation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecommendation> <http://www.w3.org/2000/01/rdf-schema#label> "has Recommendation"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecommendation> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Recommendation> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <http://www.w3.org/2000/01/rdf-schema#label> "has Record"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#hasRecord> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Record> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#identityStatus> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#identityStatus> <http://www.w3.org/2000/01/rdf-schema#label> "identity Status"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#identityStatus> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <http://www.w3.org/2000/01/rdf-schema#label> "in Audit"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#inAudit> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Audit> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#language> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#language> <http://www.w3.org/2000/01/rdf-schema#label> "language"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#language> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#likelihood> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#likelihood> <http://www.w3.org/2000/01/rdf-schema#label> "likelihood"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#likelihood> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#magnitude> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#magnitude> <http://www.w3.org/2000/01/rdf-schema#label> "magnitude"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#magnitude> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#maintainer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#maintainer> <http://www.w3.org/2000/01/rdf-schema#label> "maintainer"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#maintainer> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#method> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#method> <http://www.w3.org/2000/01/rdf-schema#label> "method"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#method> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#metric_type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#metric_type> <http://www.w3.org/2000/01/rdf-schema#label> "metric type"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#metric_type> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#mimeType> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#mimeType> <http://www.w3.org/2000/01/rdf-schema#label> "mime Type"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#mimeType> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#occurrence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#occurrence> <http://www.w3.org/2000/01/rdf-schema#label> "occurrence"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#occurrence> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#participatedIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#participatedIn> <http://www.w3.org/2000/01/rdf-schema#label> "participated In"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#participatedIn> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Auditing> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#policies> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#policies> <http://www.w3.org/2000/01/rdf-schema#label> "policies"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#policies> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#project> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#project> <http://www.w3.org/2000/01/rdf-schema#label> "project"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#project> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#replyTo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#replyTo> <http://www.w3.org/2000/01/rdf-schema#label> "reply To"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#replyTo> <http://www.w3.org/2000/01/rdf-schema#range> <https://gerritq.github.io/phawm-workbench/ontology.ttl#Comment> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#result> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#result> <http://www.w3.org/2000/01/rdf-schema#label> "result"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#result> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#resulting_status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#resulting_status> <http://www.w3.org/2000/01/rdf-schema#label> "resulting status"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#resulting_status> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> <http://www.w3.org/2000/01/rdf-schema#label> "revision"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#revision> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#sha256> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#sha256> <http://www.w3.org/2000/01/rdf-schema#label> "sha256"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#sha256> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#source_version> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#source_version> <http://www.w3.org/2000/01/rdf-schema#label> "source version"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#source_version> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#stance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#stance> <http://www.w3.org/2000/01/rdf-schema#label> "stance"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#stance> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#status> <http://www.w3.org/2000/01/rdf-schema#label> "status"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#status> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> <http://www.w3.org/2000/01/rdf-schema#label> "synthetic"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#synthetic> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#boolean> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#target> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#target> <http://www.w3.org/2000/01/rdf-schema#label> "target"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#target> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#threshold> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#threshold> <http://www.w3.org/2000/01/rdf-schema#label> "threshold"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#threshold> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#topic> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#topic> <http://www.w3.org/2000/01/rdf-schema#label> "topic"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#topic> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#uncertainty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#uncertainty> <http://www.w3.org/2000/01/rdf-schema#label> "uncertainty"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#uncertainty> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#url> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#url> <http://www.w3.org/2000/01/rdf-schema#label> "url"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#url> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyURI> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#valence> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#valence> <http://www.w3.org/2000/01/rdf-schema#label> "valence"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#valence> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#version> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#version> <http://www.w3.org/2000/01/rdf-schema#label> "version"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#version> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#workflow> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#workflow> <http://www.w3.org/2000/01/rdf-schema#label> "workflow"^^<http://www.w3.org/2001/XMLSchema#string> .
+<https://gerritq.github.io/phawm-workbench/ontology.ttl#workflow> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
